@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍 친환경 에너지 방탈출!</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background: #08160f;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #e2e8f0;
+    }
+
+    .bg {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 44px,
+          rgba(72,187,120,.04) 44px, rgba(72,187,120,.04) 46px),
+        repeating-linear-gradient(90deg, transparent, transparent 66px,
+          rgba(72,187,120,.04) 66px, rgba(72,187,120,.04) 68px),
+        radial-gradient(ellipse at 50% 0%, #103322 0%, #08160f 70%);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    .screen { width: 100%; }
+    .hidden { display: none !important; }
+
+    /* ══ 타이틀 ══ */
+    #titleScreen { text-align: center; animation: zoomIn .6s ease; }
+
+    .title-icon { font-size: 80px; display: block; animation: wobble 2.5s infinite; }
+
+    .game-title {
+      font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+      font-weight: 900;
+      color: #68d391;
+      text-shadow: 3px 3px 0 #1c4532, 0 0 30px rgba(104,211,145,.5);
+      margin: 16px 0 8px;
+      line-height: 1.2;
+    }
+
+    .game-sub {
+      font-size: 1rem;
+      color: #a0aec0;
+      margin-bottom: 6px;
+    }
+
+    .textbook-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #2d6a4f, #1b4332);
+      border: 2px solid #52b788;
+      color: #b7e4c7;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .story-box {
+      background: rgba(72,187,120,.08);
+      border: 1px solid rgba(72,187,120,.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin: 0 auto 28px;
+      max-width: 580px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #cbd5e0;
+      text-align: left;
+    }
+    .story-box strong { color: #ffd700; }
+
+    .room-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .room-chip {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      color: #a0aec0;
+    }
+    .room-chip span { margin-right: 6px; }
+
+    .btn-start {
+      background: linear-gradient(135deg, #38a169, #276749);
+      color: #fff;
+      border: none;
+      padding: 18px 52px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(56,161,105,.5);
+      transition: all .2s;
+      letter-spacing: .5px;
+    }
+    .btn-start:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(56,161,105,.6); }
+
+    /* ══ 방 전환 화면 ══ */
+    #roomIntroScreen { text-align: center; animation: slideDown .5s ease; }
+
+    .room-number {
+      font-size: 0.9rem;
+      color: #68d391;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .room-big-icon { font-size: 100px; display: block; margin: 16px 0; animation: pulse 1.5s infinite; }
+
+    .room-title {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .room-desc {
+      color: #a0aec0;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .room-lock-display {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .lock-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #e53e3e;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(229,62,62,.4);
+      transition: all .4s;
+    }
+
+    .btn-enter-room {
+      background: linear-gradient(135deg, #e53e3e, #c53030);
+      color: #fff;
+      border: none;
+      padding: 16px 44px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(229,62,62,.4);
+      transition: all .2s;
+      animation: heartbeat 1.5s infinite;
+    }
+    .btn-enter-room:hover { transform: translateY(-3px); }
+
+    /* ══ 퀴즈 화면 ══ */
+    #quizScreen { animation: fadeIn .4s ease; }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .room-badge {
+      background: rgba(104,211,145,.15);
+      border: 1px solid rgba(104,211,145,.4);
+      color: #68d391;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .progress-area { flex: 1; min-width: 160px; }
+
+    .progress-text {
+      font-size: 0.78rem;
+      color: #718096;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #276749, #68d391);
+      border-radius: 4px;
+      transition: width .4s ease;
+    }
+
+    .score-display {
+      background: rgba(72,187,120,.15);
+      border: 1px solid rgba(72,187,120,.35);
+      color: #68d391;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .question-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .q-num {
+      position: absolute;
+      top: -14px; left: 20px;
+      background: linear-gradient(135deg, #38a169, #276749);
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .q-emoji { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+    .q-text {
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .q-hint {
+      font-size: 0.82rem;
+      color: #718096;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .choice-btn {
+      background: rgba(255,255,255,.05);
+      border: 2px solid rgba(255,255,255,.12);
+      color: #cbd5e0;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: rgba(104,211,145,.12);
+      border-color: rgba(104,211,145,.4);
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .choice-btn.correct {
+      background: rgba(72,187,120,.2) !important;
+      border-color: #68d391 !important;
+      color: #9ae6b4 !important;
+    }
+
+    .choice-btn.wrong {
+      background: rgba(229,62,62,.15) !important;
+      border-color: #fc8181 !important;
+      color: #feb2b2 !important;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-label {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all .2s;
+    }
+
+    .choice-btn.correct .choice-label { background: #68d391; color: #1a202c; }
+    .choice-btn.wrong .choice-label { background: #fc8181; color: #1a202c; }
+
+    /* 피드백 */
+    .feedback-box {
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      animation: slideDown .3s ease;
+    }
+
+    .feedback-box.ok {
+      background: rgba(72,187,120,.12);
+      border: 1px solid rgba(72,187,120,.3);
+      color: #9ae6b4;
+    }
+
+    .feedback-box.fail {
+      background: rgba(229,62,62,.1);
+      border: 1px solid rgba(229,62,62,.25);
+      color: #feb2b2;
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: linear-gradient(135deg, #38a169, #276749);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: 0 3px 14px rgba(56,161,105,.35);
+    }
+    .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56,161,105,.5); }
+
+    /* ══ 결과 화면 ══ */
+    #resultScreen { text-align: center; animation: zoomIn .6s ease; }
+
+    .result-icon { font-size: 90px; display: block; animation: bounce 1s infinite alternate; }
+
+    .result-title {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 900;
+      margin: 14px 0 6px;
+    }
+
+    .result-score-big {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 900;
+      color: #ffd700;
+      text-shadow: 3px 3px 0 #b7791f;
+      margin: 8px 0;
+    }
+
+    .result-grade {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .room-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .room-result-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .rrc-icon { font-size: 1.8rem; }
+    .rrc-name { font-size: 0.75rem; color: #718096; margin: 4px 0 2px; }
+    .rrc-score { font-size: 1.1rem; font-weight: 800; }
+
+    .confetti-row { font-size: 1.8rem; margin-bottom: 18px; animation: spin 3s linear infinite; display: inline-block; }
+
+    .btn-retry {
+      background: linear-gradient(135deg, #805ad5, #6b46c1);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(128,90,213,.4);
+      transition: all .2s;
+      margin: 0 8px 12px;
+    }
+    .btn-retry:hover { transform: translateY(-3px); }
+
+    /* 잠금 해제 애니메이션 */
+    .unlock-screen {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.85);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      z-index: 999;
+      animation: fadeIn .3s;
+    }
+
+    .unlock-screen.hidden { display: none !important; }
+
+    .unlock-icon { font-size: 100px; animation: tada 1s; }
+    .unlock-text {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ffd700;
+      text-shadow: 2px 2px 0 #b7791f;
+      margin: 16px 0 8px;
+    }
+    .unlock-sub { color: #a0aec0; margin-bottom: 28px; }
+
+    .btn-next-room {
+      background: linear-gradient(135deg, #ffd700, #f6ad55);
+      color: #1a202c;
+      border: none;
+      padding: 16px 44px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255,215,0,.4);
+      transition: all .2s;
+    }
+    .btn-next-room:hover { transform: scale(1.05); }
+
+    /* 애니메이션 */
+    @keyframes zoomIn { from { opacity:0; transform:scale(.8); } to { opacity:1; transform:scale(1); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes wobble {
+      0%,100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes heartbeat {
+      0%,100% { box-shadow: 0 4px 18px rgba(229,62,62,.4); }
+      50% { box-shadow: 0 4px 28px rgba(229,62,62,.7); }
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-14px); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes tada {
+      0% { transform: scale(1); }
+      10%,20% { transform: scale(.9) rotate(-3deg); }
+      30%,50%,70%,90% { transform: scale(1.1) rotate(3deg); }
+      40%,60%,80% { transform: scale(1.1) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    /* 파티클 효과 */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+    .particle {
+      position: absolute;
+      top: -10px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .question-card { padding: 22px 16px 18px; }
+      .choice-btn { padding: 12px 14px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- 파티클 컨테이너 -->
+<div class="particles" id="particles"></div>
+
+<div class="wrap">
+
+  <!-- ══════════ 타이틀 ══════════ -->
+  <div id="titleScreen" class="screen">
+    <span class="title-icon">🌍</span>
+    <h1 class="game-title">친환경 에너지<br>방탈출!</h1>
+    <p class="game-sub">5개의 잠긴 방을 탈출하라!</p>
+    <div class="textbook-badge">📚 2022개정 미래엔 기술·가정① 6단원 - 에너지와 수송</div>
+
+    <div class="story-box">
+      <strong>📜 스토리</strong><br>
+      지구의 화석 에너지가 곧 바닥난다는 경고가 울렸다!<br>
+      당신은 <strong>친환경 에너지 연구소</strong>에 초대된 특별 연구원입니다.<br>
+      5개의 방에 걸린 <strong>자물쇠</strong>를 풀어야만 연구소를 탈출할 수 있어요.<br>
+      각 방마다 <strong>10문제</strong>를 풀어 자물쇠 코드를 획득하세요!<br>
+      총 <strong>50문제</strong>로 구성되어 있습니다. 개념부터 활용까지 정복해 보자! ⚡🌱
+    </div>
+
+    <div class="room-preview">
+      <div class="room-chip"><span>⚡</span>Room 1 — 에너지 기초 창고</div>
+      <div class="room-chip"><span>🧪</span>Room 2 — 신에너지 연구소</div>
+      <div class="room-chip"><span>☀️</span>Room 3 — 태양과 바람의 방</div>
+      <div class="room-chip"><span>🌊</span>Room 4 — 물과 땅의 비밀</div>
+      <div class="room-chip"><span>🔧</span>Room 5 — 발전기 실험실</div>
+    </div>
+
+    <button class="btn-start" onclick="startGame()">🚀 게임 시작!</button>
+  </div>
+
+  <!-- ══════════ 방 소개 ══════════ -->
+  <div id="roomIntroScreen" class="screen hidden">
+    <div class="room-number" id="roomNumLabel">ROOM 1</div>
+    <span class="room-big-icon" id="roomBigIcon">⚡</span>
+    <h2 class="room-title" id="roomTitleLabel">에너지 기초 창고</h2>
+    <p class="room-desc" id="roomDescLabel">에너지의 정체를 밝혀야 문이 열린다!</p>
+    <div class="room-lock-display" id="lockDotsEl"></div>
+    <button class="btn-enter-room" onclick="enterRoom()">🔓 이 방으로 들어가기!</button>
+  </div>
+
+  <!-- ══════════ 퀴즈 ══════════ -->
+  <div id="quizScreen" class="screen hidden">
+    <div class="quiz-header">
+      <div class="room-badge" id="quizRoomBadge">Room 1</div>
+      <div class="progress-area">
+        <div class="progress-text">
+          <span id="progText">1 / 10</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+      </div>
+      <div class="score-display">⭐ <span id="scoreEl">0</span>점</div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num" id="qNumEl">Q1</div>
+      <span class="q-emoji" id="qEmojiEl">❓</span>
+      <div class="q-text" id="qTextEl"></div>
+      <div class="q-hint" id="qHintEl"></div>
+    </div>
+
+    <div class="choices" id="choicesEl"></div>
+
+    <div class="feedback-box hidden" id="feedbackEl">
+      <div class="feedback-title" id="fbTitle"></div>
+      <div id="fbBody"></div>
+    </div>
+
+    <button class="btn-next hidden" id="nextBtn" onclick="nextQuestion()">다음 문제 →</button>
+  </div>
+
+  <!-- ══════════ 최종 결과 ══════════ -->
+  <div id="resultScreen" class="screen hidden">
+    <span class="result-icon" id="resultIcon">🏆</span>
+    <div class="result-title" id="resultTitle">탈출 성공!</div>
+    <div class="result-score-big"><span id="finalScore">0</span> / 50점</div>
+    <div class="result-grade" id="resultGrade">등급</div>
+
+    <div class="room-results" id="roomResultsEl"></div>
+
+    <div class="confetti-row">🎊</div>
+    <p style="color:#a0aec0;font-size:.9rem;margin-bottom:20px;">복습하고 다시 도전해보세요! 💪</p>
+
+    <button class="btn-retry" onclick="location.reload()">🔄 다시 도전!</button>
+  </div>
+
+</div>
+
+<!-- ══════════ 방 탈출 팝업 ══════════ -->
+<div class="unlock-screen hidden" id="unlockScreen">
+  <div class="unlock-icon" id="unlockIcon">🔓</div>
+  <div class="unlock-text" id="unlockText">Room 1 탈출!</div>
+  <div class="unlock-sub" id="unlockSub">자물쇠가 열렸습니다!</div>
+  <button class="btn-next-room" id="unlockBtn">다음 방으로 →</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  데이터: 5개 방 × 10문제 (2022개정 미래엔 기술·가정① 6단원 - 친환경 에너지)
+// ══════════════════════════════════════════════
+const ROOMS = [
+  {
+    id: 1,
+    icon: '⚡',
+    title: '에너지 기초 창고',
+    desc: '에너지의 뜻과 분류, 화석 에너지의 문제점을 알아야 문이 열린다!',
+    color: '#38a169',
+    questions: [
+      {
+        emoji: '💡',
+        q: '에너지(energy)란 무엇을 의미하나요?',
+        hint: '일을 할 수 있는 능력이에요.',
+        choices: ['사물을 움직이거나 모양·상태를 바꾸는 등의 일을 할 수 있는 능력', '전기를 저장하는 장치', '환경을 오염시키는 물질', '자동차를 움직이는 연료'],
+        answer: 0,
+        explain: '에너지란 사물을 움직이거나 사물의 모양 또는 상태를 바꾸는 등의 일을 할 수 있는 능력을 말해요!'
+      },
+      {
+        emoji: '📖',
+        q: '에너지(energy)라는 단어의 어원이 되는 그리스어는 무엇인가요?',
+        hint: "'일을 할 수 있는 능력'이라는 뜻이에요.",
+        choices: ['에너르게이아(energeia)', '에코노미아(economia)', '엔트로피아(entropia)', '에스테티카(esthetica)'],
+        answer: 0,
+        explain: "에너지는 그리스어로 '일을 할 수 있는 능력'을 뜻하는 에너르게이아(energeia)에서 생겨난 말이에요!"
+      },
+      {
+        emoji: '🔀',
+        q: '에너지는 생산 방법에 따라 어떻게 구분되나요?',
+        hint: '숫자로 구분해요.',
+        choices: ['1차 에너지와 2차 에너지', '신에너지와 구에너지', '고체 에너지와 액체 에너지', '국내 에너지와 수입 에너지'],
+        answer: 0,
+        explain: '에너지는 생산 방법에 따라 1차 에너지와 2차 에너지로 구분할 수 있어요!'
+      },
+      {
+        emoji: '⛏️',
+        q: "'1차 에너지' 중 재생 가능한 에너지가 아닌 것은?",
+        hint: '땅속에서 캐내는 화석 연료를 생각해 보세요.',
+        choices: ['태양', '풍력', '석탄', '수력'],
+        answer: 2,
+        explain: '1차 에너지 중 석탄, 석유, 천연가스는 재생 불가능한 에너지예요! 태양, 풍력, 수력, 바이오, 지열 등은 재생 가능한 에너지랍니다.'
+      },
+      {
+        emoji: '⛽',
+        q: '다음 중 2차 에너지에 해당하는 것은?',
+        hint: '1차 에너지를 가공한 것이에요.',
+        choices: ['석탄', '천연가스', '전기 에너지', '태양'],
+        answer: 2,
+        explain: '2차 에너지는 1차 에너지를 변형·가공하여 이용하기 편리하게 만든 에너지로, 석유 제품(휘발유, 경유), 도시가스, 전기 에너지 등이 있어요!'
+      },
+      {
+        emoji: '🏃',
+        q: "형태에 따른 에너지 분류에서 '운동 에너지와 위치 에너지'로 나뉘는 것은?",
+        hint: '움직임과 위치를 생각해 보세요.',
+        choices: ['열에너지', '화학 에너지', '역학적 에너지', '원자력 에너지'],
+        answer: 2,
+        explain: '역학적 에너지는 운동 에너지와 위치 에너지로 나뉘어요!'
+      },
+      {
+        emoji: '🏭',
+        q: '화석 에너지 사용에 따른 문제점으로 옳지 않은 것은?',
+        hint: '화석 에너지는 재생이 가능할까요?',
+        choices: ['매장량 한정에 따른 고갈 위험', '온실가스 증가로 인한 지구 온난화', '대기·토양·수질 오염', '무한히 재생 가능함'],
+        answer: 3,
+        explain: '화석 에너지는 재생이 불가능하며 고갈 위험, 오염, 지역적 편중에 따른 가격 불안정, 지구 온난화 등의 문제가 있어요!'
+      },
+      {
+        emoji: '🔌',
+        q: '전기 에너지의 특징으로 옳지 않은 것은?',
+        hint: '전기는 저장과 수송이 어려울까요?',
+        choices: ['사용 시 환경 오염이 없고 안전하다', '빠른 수송이 가능하다', '다른 에너지로 쉽게 전환할 수 있다', '저장이 불가능해 즉시 사용해야만 한다'],
+        answer: 3,
+        explain: '전기 에너지는 사용 시 환경 오염이 없고 안전하며, 빠른 수송이 가능하고 다른 에너지로 쉽게 전환할 수 있어 다양한 용도로 쓰여요!'
+      },
+      {
+        emoji: '🔋',
+        q: '터빈을 돌리지 않고도 직접 전기를 생산하는 방법에 해당하는 것은?',
+        hint: '전지를 이용해요.',
+        choices: ['화력 발전', '수력 발전', '태양 전지·연료 전지', '풍력 발전'],
+        answer: 2,
+        explain: '태양 전지나 연료 전지 등을 이용하면 터빈을 돌리지 않고도 직접 전기를 생산할 수 있어요!'
+      },
+      {
+        emoji: '🌱',
+        q: '친환경 에너지의 4가지 특성이 아닌 것은?',
+        hint: '한 번 쓰고 끝나는 에너지일까요?',
+        choices: ['기술적 에너지', '비고갈성 에너지', '일회성 에너지', '공공 미래 에너지'],
+        answer: 2,
+        explain: "친환경 에너지는 기술적 에너지, 비고갈성 에너지, 환경친화적 에너지, 공공 미래 에너지의 특성을 가져요! '일회성 에너지'는 해당하지 않아요."
+      },
+    ]
+  },
+  {
+    id: 2,
+    icon: '🧪',
+    title: '신에너지 연구소',
+    desc: '석탄과 수소의 비밀을 풀어야 실험실 문이 열린다!',
+    color: '#c05621',
+    questions: [
+      {
+        emoji: '♻️',
+        q: '신재생 에너지는 무엇으로 나뉘나요?',
+        hint: '두 가지로 나뉘어요.',
+        choices: ['신에너지와 재생 에너지', '공공 에너지와 민간 에너지', '1차 에너지와 2차 에너지', '국산 에너지와 수입 에너지'],
+        answer: 0,
+        explain: '신재생 에너지는 신에너지와 재생 에너지로 나뉘어요!'
+      },
+      {
+        emoji: '🚫',
+        q: '다음 중 신에너지에 해당하지 않는 것은?',
+        hint: '바람은 재생 에너지예요.',
+        choices: ['석탄 액화 및 가스화', '수소 에너지', '연료 전지', '풍력 에너지'],
+        answer: 3,
+        explain: '풍력 에너지는 재생 에너지예요! 신에너지는 석탄 액화·가스화, 수소 에너지, 연료 전지 등이 있어요.'
+      },
+      {
+        emoji: '⚙️',
+        q: '석탄을 높은 온도와 압력에서 수소·산소와 반응시켜 합성 가스로 전환하는 기술은?',
+        hint: '가스로 만드는 기술이에요.',
+        choices: ['석탄 액화 기술', '석탄 가스화 기술', '석탄 연소 기술', '석탄 정제 기술'],
+        answer: 1,
+        explain: '석탄 가스화 기술은 석탄을 높은 온도와 압력에서 수소·산소와 반응시켜 얻은 합성 가스로 전환하는 기술이에요!'
+      },
+      {
+        emoji: '🌬️',
+        q: '석탄 가스화 복합 발전(IGCC)의 친환경 효과로 옳은 것은?',
+        hint: 'SOx와 NOx를 크게 줄여요.',
+        choices: ['SOx를 95% 이상, NOx를 90% 이상 줄인다', '이산화탄소를 100% 없앤다', '석탄 사용량을 2배로 늘린다', '발전 효율이 기존보다 낮아진다'],
+        answer: 0,
+        explain: 'IGCC는 기존 석탄 화력 발전소보다 발전 효율이 높고 SOx(황산화물)를 95% 이상, NOx(질소 산화물)를 90% 이상 줄이는 친환경 기술이에요! 태안에 국내 사례가 있어요.'
+      },
+      {
+        emoji: '🔋',
+        q: '연료 전지란 무엇인가요?',
+        hint: '수소와 산소의 화학 반응을 이용해요.',
+        choices: ['수소, 메탄 등의 연료와 산소의 화학 반응으로 생기는 화학 에너지를 직접 전기 에너지로 변환하는 장치', '석탄을 태워 증기를 만드는 장치', '바람으로 터빈을 돌리는 장치', '태양열을 저장하는 장치'],
+        answer: 0,
+        explain: '연료 전지는 수소, 메탄 등의 연료와 산소의 화학 반응으로 생기는 화학 에너지를 직접 전기 에너지로 변환하는 장치예요!'
+      },
+      {
+        emoji: '⚫',
+        q: '화석 연료에서 수소를 생산하며 이산화탄소를 대기로 배출하는 수소는?',
+        hint: '가장 저렴하지만 친환경적이지 않아요.',
+        choices: ['그린 수소', '블루 수소', '그레이 수소', '화이트 수소'],
+        answer: 2,
+        explain: '그레이 수소는 화석 연료로부터 수소를 생산하는 과정에서 이산화 탄소를 대량으로 배출해요!'
+      },
+      {
+        emoji: '🟢',
+        q: "이산화탄소 배출이 전혀 없어 '수소 생산의 최종 목표'라 불리는 수소는?",
+        hint: '물의 전기 분해로 만들어요.',
+        choices: ['그레이 수소', '블루 수소', '그린 수소', '블랙 수소'],
+        answer: 2,
+        explain: '그린 수소는 물의 전기 분해를 통해 수소를 생산하므로 이산화 탄소 배출이 전혀 없는, 수소 생산의 최종 목표예요!'
+      },
+      {
+        emoji: '🔵',
+        q: '그레이 수소 생산 과정에서 발생하는 이산화탄소를 포집·저장해 배출량을 줄인 수소는?',
+        hint: '그레이와 그린의 중간 단계예요.',
+        choices: ['그린 수소', '블루 수소', '그레이 수소', '레드 수소'],
+        answer: 1,
+        explain: '블루 수소는 그레이 수소 생산 과정에서 발생하는 이산화탄소를 포집 및 저장해 온실가스 배출량을 줄인 수소예요!'
+      },
+      {
+        emoji: '🚗',
+        q: '수소와 공기 중의 산소를 반응시켜 얻은 전기 에너지로 운행하는 친환경 자동차는?',
+        hint: 'fuel cell electric vehicle의 약자예요.',
+        choices: ['EV', 'FCEV', 'HEV', 'PHEV'],
+        answer: 1,
+        explain: 'FCEV(수소연료전지자동차, fuel cell electric vehicle)는 수소와 공기 중의 산소를 반응시켜 얻은 전기 에너지로 운행하는 친환경 자동차예요!'
+      },
+      {
+        emoji: '💥',
+        q: '수소는 같은 질량의 다른 연료(휘발유, 등유, 부탄, 프로판)보다 약 몇 배 높은 열량을 제공하나요?',
+        hint: '강력한 폭발력을 지녔어요.',
+        choices: ['약 1.5배', '약 2배', '약 3배', '약 5배'],
+        answer: 2,
+        explain: '수소는 강력한 폭발력을 지닌 에너지원으로, 같은 질량을 가진 다른 연료보다 약 3배나 높은 열량을 제공해요!'
+      },
+    ]
+  },
+  {
+    id: 3,
+    icon: '☀️',
+    title: '태양과 바람의 방',
+    desc: '태양광, 태양열, 풍력의 원리를 이해해야 자물쇠가 열린다!',
+    color: '#d69e2e',
+    questions: [
+      {
+        emoji: '🔆',
+        q: '태양광 발전의 원리로 옳은 것은?',
+        hint: '태양 전지가 핵심이에요.',
+        choices: ['태양 전지가 햇빛을 받아 전기를 생산한다', '태양열로 물을 끓여 터빈을 돌린다', '바람으로 날개를 돌려 전기를 생산한다', '지하의 열로 증기를 만든다'],
+        answer: 0,
+        explain: '태양광 발전은 햇빛을 받으면 전기를 생산하는 태양 전지를 이용해 햇빛을 전기 에너지로 변환하는 기술이에요!'
+      },
+      {
+        emoji: '⚡',
+        q: '태양 전지에서 빛을 받으면 P극과 N극 사이에 전위차가 생겨 전기를 생산하는 현상은?',
+        hint: '빛과 관련된 효과예요.',
+        choices: ['광전 효과', '압전 효과', '자기 효과', '열전 효과'],
+        answer: 0,
+        explain: '광전 효과는 빛을 받으면 P극과 N극 사이에 전위차가 생겨 전기를 생산하는 물리적 현상이에요!'
+      },
+      {
+        emoji: '🔄',
+        q: '태양 전지에서 생산된 직류 전기(DC)를 교류 전기(AC)로 바꿔주는 장치는?',
+        hint: '변환해 주는 장치예요.',
+        choices: ['증속기', '전력 변환 장치', '축열부', '집열판'],
+        answer: 1,
+        explain: '전력 변환 장치는 태양 전지에서 생산된 직류 전기(DC)를 교류 전기(AC)로 변환시키는 장치예요!'
+      },
+      {
+        emoji: '📉',
+        q: '태양광 에너지의 단점으로 옳은 것은?',
+        hint: '넓은 공간이 필요해요.',
+        choices: ['에너지 밀도가 낮아 넓은 설치 면적이 필요하다', '소음이 매우 심하다', '날씨와 상관없이 항상 일정하다', '설치비가 매우 저렴하다'],
+        answer: 0,
+        explain: '태양광은 에너지 밀도가 낮아 넓은 설치 면적이 필요하고, 날씨·지역별 일사량 차이로 생산량이 일정하지 않으며 설치비와 발전 단가가 높다는 단점이 있어요!'
+      },
+      {
+        emoji: '🌞',
+        q: '태양열 집열판으로 물을 가열해 증기를 만들고 터빈을 돌려 전기를 생산하는 시설은?',
+        hint: '열을 모으는 방식이에요.',
+        choices: ['태양광 발전소', '태양열 발전소', '풍력 발전소', '조력 발전소'],
+        answer: 1,
+        explain: '태양열 발전소는 태양광을 집중하여 발생한 고온의 열로 증기를 만들고 터빈을 회전시켜 전기를 생산해요!'
+      },
+      {
+        emoji: '🧱',
+        q: '태양열 시스템의 3가지 구성 요소가 아닌 것은?',
+        hint: '열을 모으고, 저장하고, 이용하는 세 부분이에요.',
+        choices: ['집열부', '축열부', '이용부', '송전부'],
+        answer: 3,
+        explain: '태양열 시스템은 집열부(열을 모음), 축열부(열을 저장), 이용부(열을 공급)로 구성돼요!'
+      },
+      {
+        emoji: '🌀',
+        q: '풍력 발전에서 바람의 운동 에너지를 기계적 회전력으로 변환시키는 장치는?',
+        hint: '바람을 맞는 날개예요.',
+        choices: ['블레이드', '증속기', '발전기', '인버터'],
+        answer: 0,
+        explain: '블레이드(Blade)는 바람의 운동 에너지를 기계적 회전력으로 변환시키는 장치예요!'
+      },
+      {
+        emoji: '⚙️',
+        q: '풍력 발전에서 저속 회전을 고속 회전으로 전환하여 에너지를 증폭시키는 장치는?',
+        hint: '기어를 이용해요.',
+        choices: ['블레이드', '증속기(Gearbox)', '발전기', '전력 변환 장치'],
+        answer: 1,
+        explain: '증속기(Gearbox)는 초기의 저속 회전을 고속 회전으로 전환하여 입력된 에너지를 증폭시키는 장치예요!'
+      },
+      {
+        emoji: '🌊',
+        q: '해상 풍력 발전이 최근 많이 건설되는 이유로 옳은 것은?',
+        hint: '육지보다 좋은 조건이 있어요.',
+        choices: ['육지보다 바람이 약해서', '강력한 바람으로 많은 전기를 생산하고 설치 제약이 적어서', '건설 비용이 전혀 들지 않아서', '소음이 전혀 없어서'],
+        answer: 1,
+        explain: '해상 풍력 발전은 강력한 바람을 이용해 많은 전기 에너지를 생산할 수 있고, 육지에 비해 설치의 제약이 적기 때문에 최근에 많이 건설되고 있어요!'
+      },
+      {
+        emoji: '🆚',
+        q: '태양광 에너지와 태양열 에너지의 차이를 바르게 설명한 것은?',
+        hint: '전지를 쓰는지, 집열판을 쓰는지 생각해 보세요.',
+        choices: ['태양광은 태양 전지로 직접 전기를 만들고, 태양열은 열을 모아 물을 데우거나 증기 터빈을 돌린다', '둘 다 완전히 같은 원리이다', '태양열은 전지를 이용하고 태양광은 집열판을 이용한다', '태양광은 밤에만 작동한다'],
+        answer: 0,
+        explain: '태양광은 태양 전지를 이용해 직접 전기를 생산하고, 태양열은 집열판으로 열을 모아 온수·난방이나 증기 터빈 발전에 활용해요!'
+      },
+    ]
+  },
+  {
+    id: 4,
+    icon: '🌊',
+    title: '물과 땅의 비밀',
+    desc: '수력, 해양, 지열, 폐기물, 바이오 에너지를 알아야 탈출할 수 있다!',
+    color: '#2b6cb0',
+    questions: [
+      {
+        emoji: '💧',
+        q: '수력 발전의 원리는?',
+        hint: '물이 흐르는 힘을 이용해요.',
+        choices: ['저장된 물이 흐르며 발생하는 운동 에너지로 터빈을 돌려 전기를 생산', '바람의 힘으로 날개를 돌려 전기를 생산', '땅속 열로 증기를 만들어 전기를 생산', '햇빛으로 전지를 가열해 전기를 생산'],
+        answer: 0,
+        explain: '수력 발전은 저장되어 있던 물이 흐르면서 발생하는 운동 에너지를 이용해 전기를 생산하는 기술이에요!'
+      },
+      {
+        emoji: '🏞️',
+        q: '시설 용량 10,000kW 이하의 수력 발전을 무엇이라 하나요?',
+        hint: '작은 하천이나 저수지를 이용해요.',
+        choices: ['대수력 발전', '소수력 발전', '초수력 발전', '조력 발전'],
+        answer: 1,
+        explain: '소수력 발전은 시설 용량 10,000kW 이하의 수력 발전으로, 소규모 하천이나 저수지의 물을 이용해요!'
+      },
+      {
+        emoji: '🌊',
+        q: '밀물과 썰물 때의 해수면 높이 차를 이용해 전기를 생산하는 발전 방식은?',
+        hint: '조석 간만의 차를 이용해요.',
+        choices: ['파력 발전', '조류 발전', '조력 발전', '온도차 발전'],
+        answer: 2,
+        explain: '조력 발전은 밀물과 썰물 때의 해수면 높이 차를 이용하여 터빈을 돌려 전기를 생산해요!'
+      },
+      {
+        emoji: '📏',
+        q: '조력 발전이 효과적인 조건은?',
+        hint: '간만의 차가 커야 해요.',
+        choices: ['평균 조석 간만의 차가 3m 이상', '바람이 2m/s 이상', '수심이 300m 이상', '해수 온도차가 30도 이상'],
+        answer: 0,
+        explain: '조력 발전은 평균 조석 간만의 차가 3m 이상인 해저 기반의 폐쇄된 만에서 효과적이에요!'
+      },
+      {
+        emoji: '🌀',
+        q: '해수의 빠른 흐름을 이용하여 터빈을 돌려 전기를 생산하는 발전 방식은?',
+        hint: '흐름의 속도가 중요해요.',
+        choices: ['조력 발전', '조류 발전', '파력 발전', '지열 발전'],
+        answer: 1,
+        explain: '조류 발전은 해수의 유동에 의한 운동 에너지를 이용해 터빈을 돌려 전기를 생산하며, 조류 흐름이 2m/s 이상인 곳에서 알맞아요!'
+      },
+      {
+        emoji: '🌡️',
+        q: '해양 표면층과 심해의 온도 차를 이용해 열에너지를 기계적 에너지로 변환하는 발전 방식은?',
+        hint: '온도의 차이를 이용해요.',
+        choices: ['조력 발전', '조류 발전', '파력 발전', '온도차 발전'],
+        answer: 3,
+        explain: '온도차 발전은 표층수(25~30℃)와 심층수(5~7℃)의 온도 차가 17℃ 이상인 기간이 많은 지역에 적합해요!'
+      },
+      {
+        emoji: '🌋',
+        q: '지열 에너지는 온도에 따라 어떻게 구분되나요?',
+        hint: '두 단계로 나뉘어요.',
+        choices: ['중·저온(10~90℃)과 고온(190℃ 이상)', '여름용과 겨울용', '고체와 액체', '1차와 2차'],
+        answer: 0,
+        explain: '지열 에너지는 중·저온(10~90℃) 지열 에너지와 고온(190℃ 이상) 지열 에너지로 구분돼요!'
+      },
+      {
+        emoji: '🇮🇸',
+        q: '아이슬란드는 지열 시스템으로 전기의 얼마를 생산하나요?',
+        hint: '4분의 1이에요.',
+        choices: ['10분의 1', '4분의 1', '2분의 1', '전부'],
+        answer: 1,
+        explain: '아이슬란드는 지열 시스템으로 전기의 4분의 1을 생산하고, 난방을 포함하면 절반 이상의 전기를 지열 에너지로 충당해요!'
+      },
+      {
+        emoji: '🗑️',
+        q: '종이, 나무, 플라스틱 등 가연성 폐기물을 파쇄·분리·건조·성형해 만든 고체 연료는?',
+        hint: 'Solid Refuse Fuel의 약자예요.',
+        choices: ['RDF', 'SRF', 'LNG', 'LPG'],
+        answer: 1,
+        explain: 'SRF(Solid Refuse Fuel, 고형화된 폐기물 연료)는 가연성 폐기물을 파쇄, 분리, 건조, 성형 등의 공정을 거쳐 만든 고체 연료예요!'
+      },
+      {
+        emoji: '🌾',
+        q: '나무 땔감, 농작물, 가축 배설물, 음식 쓰레기 등 유기물(바이오매스)을 이용해 얻는 에너지는?',
+        hint: '생물 유기체를 이용해요.',
+        choices: ['바이오 에너지', '폐기물 에너지', '지열 에너지', '해양 에너지'],
+        answer: 0,
+        explain: '바이오 에너지는 태양 에너지를 받은 식물과 미생물의 광합성으로 생성되는 바이오매스(유기성 생물체)를 이용해 얻는 에너지예요!'
+      },
+    ]
+  },
+  {
+    id: 5,
+    icon: '🔧',
+    title: '발전기 실험실',
+    desc: '전기 부품과 실생활 활용 사례를 알아야 마지막 문이 열린다!',
+    color: '#805ad5',
+    questions: [
+      {
+        emoji: '⚙️',
+        q: '기계적 에너지를 전기 에너지로 변환하는 전기 부품은?',
+        hint: '손잡이를 돌리면 전기가 생겨요.',
+        choices: ['전동기', '발전기', 'LED', '저항'],
+        answer: 1,
+        explain: '발전기는 기계적 에너지를 전기 에너지로 변환하는 전기 부품이에요!'
+      },
+      {
+        emoji: '🌀',
+        q: '전기 에너지를 기계적 에너지(회전 운동 에너지)로 바꾸는 부품으로, 일반적으로 모터라고 부르는 것은?',
+        hint: '선풍기 안에도 들어 있어요.',
+        choices: ['발전기', '전동기', '압전 소자', '펠티에 소자'],
+        answer: 1,
+        explain: '전동기(모터)는 전기 에너지를 기계적 에너지인 회전 운동 에너지로 바꾸는 전기 부품이에요!'
+      },
+      {
+        emoji: '🔁',
+        q: '전동기와 발전기의 관계로 옳은 것은?',
+        hint: '구조가 서로 닮았어요.',
+        choices: ['구조가 완전히 다르다', '구조가 같아서 전동기를 발전기로도 활용할 수 있다', '전동기는 태양광에만 쓰인다', '발전기는 전기를 저장만 한다'],
+        answer: 1,
+        explain: '전동기와 발전기는 구조가 같으므로, 전동기를 발전기로 함께 사용할 수 있어요!'
+      },
+      {
+        emoji: '👆',
+        q: '특정 물질에 압력을 가하면 전기가 발생하는 현상은?',
+        hint: '누르면 전기가 나와요.',
+        choices: ['광전 효과', '압전 효과', '펠티에 효과', '자기 효과'],
+        answer: 1,
+        explain: '압전 효과는 특정 물질에 압력을 가하면 전기가 발생하는 현상이에요!'
+      },
+      {
+        emoji: '🌡️',
+        q: '전기를 공급하면 한쪽 면은 냉각되고 다른 쪽 면은 가열되며, 반대로 온도차를 이용해 전기를 발생시킬 수도 있는 부품은?',
+        hint: '냉난방과 발전이 모두 가능해요.',
+        choices: ['압전 소자', '펠티에 소자', '태양 전지', '연료 전지'],
+        answer: 1,
+        explain: '펠티에 소자는 전기를 공급하면 한쪽 면은 냉각되고 다른 쪽 면은 가열되는 전자 부품으로, 반대의 원리를 이용하면 온도차로 전기를 발생시킬 수도 있어요!'
+      },
+      {
+        emoji: '📻',
+        q: '비상시 손잡이를 돌리는 힘으로 전기를 만들어 사용하는 제품은?',
+        hint: '손으로 힘을 가해요.',
+        choices: ['자가발전 라디오 랜턴', '태양광 가방', '풍력 발전기', '지열 보일러'],
+        answer: 0,
+        explain: '자가발전 라디오 랜턴은 비상시 제품에 부착된 손잡이를 돌리는 힘으로 전기를 만들어 사용할 수 있어요!'
+      },
+      {
+        emoji: '🔀',
+        q: '낮에는 태양 전지로 모터를 돌리고, 밤에는 모터를 발전기로 써서 LED를 밝히는 회로에 필요한 스위치는?',
+        hint: '두 가지 회로를 선택할 수 있어야 해요.',
+        choices: ['1단 2핀 토글 스위치', '2단 3핀 슬라이드 스위치', '3단 4핀 로터리 스위치', '단순 온오프 스위치'],
+        answer: 1,
+        explain: '낮과 밤에 따라 회로를 나누어 선택할 수 있도록 2단 3핀 슬라이드 스위치를 사용해요!'
+      },
+      {
+        emoji: '🔋',
+        q: '태양 전지와 LED를 연결할 때 반드시 주의해야 할 점은?',
+        hint: '방향이 있어요.',
+        choices: ['극성(+, -)을 반대로 연결하지 않도록 주의한다', '항상 어두운 곳에서만 연결한다', '전선을 반드시 구부린다', '저항 없이 직접 연결한다'],
+        answer: 0,
+        explain: '태양 전지와 LED 바는 극성이 있으므로 극성을 바꾸어 연결하지 않도록 주의해야 해요!'
+      },
+      {
+        emoji: '🏢',
+        q: '우리나라의 신재생 에너지 발전 비율 등 관련 정보를 조사할 수 있는 기관은?',
+        hint: '이름에 에너지가 들어가요.',
+        choices: ['한국에너지공단(신재생에너지센터)', '기상청', '한국전력거래소만', '국세청'],
+        answer: 0,
+        explain: '한국에너지공단 신재생에너지센터에서 신재생 에너지의 종류와 특징, 보급 실적 등의 정보를 얻을 수 있어요!'
+      },
+      {
+        emoji: '🌀',
+        q: '태양 전지, DC 모터, LED, 프로펠러 등을 활용해 만들 수 있는 친환경 발전 장치는?',
+        hint: '낮에는 시원하게, 밤에는 밝게!',
+        choices: ['태양광·풍력을 이용한 선풍기 겸 LED 조명 장치', '화석 연료 자동차', '석탄 화력 발전소', '원자로'],
+        answer: 0,
+        explain: '태양 전지와 DC 모터, LED, 프로펠러 등을 활용하면 낮에는 선풍기로, 밤에는 손전등(LED)으로 쓸 수 있는 친환경 발전 장치를 만들 수 있어요!'
+      },
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════
+//  상태 변수
+// ══════════════════════════════════════════════
+let currentRoom = 0;
+let currentQ = 0;
+let score = 0;
+let roomScores = [0, 0, 0, 0, 0];
+let answered = false;
+
+// ══════════════════════════════════════════════
+//  화면 전환
+// ══════════════════════════════════════════════
+function show(id) {
+  ['titleScreen','roomIntroScreen','quizScreen','resultScreen'].forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// ══════════════════════════════════════════════
+//  게임 시작
+// ══════════════════════════════════════════════
+function startGame() {
+  currentRoom = 0;
+  currentQ = 0;
+  score = 0;
+  roomScores = [0, 0, 0, 0, 0];
+  showRoomIntro();
+}
+
+function showRoomIntro() {
+  const room = ROOMS[currentRoom];
+  document.getElementById('roomNumLabel').textContent = `ROOM ${room.id} / 5`;
+  document.getElementById('roomBigIcon').textContent = room.icon;
+  document.getElementById('roomTitleLabel').textContent = room.title;
+  document.getElementById('roomDescLabel').textContent = room.desc;
+
+  // 자물쇠 표시
+  const dots = document.getElementById('lockDotsEl');
+  dots.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('div');
+    d.className = 'lock-dot';
+    d.id = `dot_${i}`;
+    d.textContent = '🔒';
+    dots.appendChild(d);
+  }
+
+  show('roomIntroScreen');
+}
+
+function enterRoom() {
+  currentQ = 0;
+  answered = false;
+  showQuestion();
+  show('quizScreen');
+}
+
+// ══════════════════════════════════════════════
+//  문제 표시
+// ══════════════════════════════════════════════
+function showQuestion() {
+  const room = ROOMS[currentRoom];
+  const q = room.questions[currentQ];
+  const totalQ = currentRoom * 10 + currentQ + 1;
+  const pct = Math.round(((totalQ - 1) / 50) * 100);
+
+  document.getElementById('quizRoomBadge').textContent = `${room.icon} Room ${room.id}`;
+  document.getElementById('progText').textContent = `${currentQ + 1} / 10`;
+  document.getElementById('progPct').textContent = `전체 ${pct}%`;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('scoreEl').textContent = score;
+
+  document.getElementById('qNumEl').textContent = `Q${totalQ}`;
+  document.getElementById('qEmojiEl').textContent = q.emoji;
+  document.getElementById('qTextEl').textContent = q.q;
+  document.getElementById('qHintEl').textContent = `💬 힌트: ${q.hint}`;
+
+  // 선택지
+  const choicesEl = document.getElementById('choicesEl');
+  choicesEl.innerHTML = '';
+  const labels = ['①', '②', '③', '④'];
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-label">${labels[i]}</span>${c}`;
+    btn.onclick = () => selectAnswer(i);
+    choicesEl.appendChild(btn);
+  });
+
+  // 피드백/다음 버튼 숨김
+  document.getElementById('feedbackEl').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  answered = false;
+}
+
+// ══════════════════════════════════════════════
+//  답 선택
+// ══════════════════════════════════════════════
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = ROOMS[currentRoom].questions[currentQ];
+  const btns = document.querySelectorAll('.choice-btn');
+  const isCorrect = idx === q.answer;
+
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+
+  // 점수
+  if (isCorrect) {
+    score++;
+    roomScores[currentRoom]++;
+  }
+
+  document.getElementById('scoreEl').textContent = score;
+
+  // 피드백
+  const fb = document.getElementById('feedbackEl');
+  const fbTitle = document.getElementById('fbTitle');
+  const fbBody = document.getElementById('fbBody');
+
+  fb.className = `feedback-box ${isCorrect ? 'ok' : 'fail'}`;
+  fbTitle.textContent = isCorrect ? '🎉 정답! 자물쇠 하나가 열렸어요!' : '❌ 아쉬워요!';
+  fbBody.textContent = q.explain;
+  fb.classList.remove('hidden');
+
+  // 자물쇠 업데이트 (방 소개 화면의 dots)
+  const dot = document.getElementById(`dot_${currentQ}`);
+  if (dot) {
+    dot.textContent = isCorrect ? '✅' : '❌';
+    dot.style.background = isCorrect ? 'rgba(72,187,120,.4)' : 'rgba(229,62,62,.4)';
+  }
+
+  document.getElementById('nextBtn').classList.remove('hidden');
+
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentQ === 9) {
+    if (currentRoom === 4) {
+      nextBtn.textContent = '🏁 최종 결과 보기!';
+    } else {
+      nextBtn.textContent = '🔓 방 탈출! 다음 방으로 →';
+    }
+  } else {
+    nextBtn.textContent = `다음 문제 → (${currentQ + 2}/10)`;
+  }
+}
+
+// ══════════════════════════════════════════════
+//  다음 문제
+// ══════════════════════════════════════════════
+function nextQuestion() {
+  if (currentQ < 9) {
+    currentQ++;
+    showQuestion();
+  } else {
+    // 방 완료
+    showUnlock();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  방 탈출 팝업
+// ══════════════════════════════════════════════
+function showUnlock() {
+  const room = ROOMS[currentRoom];
+  const rs = roomScores[currentRoom];
+  const uscr = document.getElementById('unlockScreen');
+  const uIcon = document.getElementById('unlockIcon');
+  const uText = document.getElementById('unlockText');
+  const uSub = document.getElementById('unlockSub');
+  const uBtn = document.getElementById('unlockBtn');
+
+  let grade = rs >= 9 ? '완벽해요! 🏆' : rs >= 7 ? '훌륭해요! ⭐' : rs >= 5 ? '통과! 🔑' : '아슬아슬 탈출! 😅';
+
+  uIcon.textContent = rs >= 7 ? '🎊' : '🔓';
+  uText.textContent = `Room ${room.id} 탈출 성공!`;
+  uSub.textContent = `${room.icon} ${room.title} — ${rs} / 10점  ${grade}`;
+
+  if (currentRoom < 4) {
+    uBtn.textContent = `다음 방으로 → Room ${currentRoom + 2}`;
+    uBtn.onclick = () => {
+      uscr.classList.add('hidden');
+      currentRoom++;
+      showRoomIntro();
+    };
+  } else {
+    uBtn.textContent = '🏁 최종 결과 확인!';
+    uBtn.onclick = () => {
+      uscr.classList.add('hidden');
+      showResult();
+    };
+  }
+
+  uscr.classList.remove('hidden');
+  launchParticles();
+}
+
+// ══════════════════════════════════════════════
+//  최종 결과
+// ══════════════════════════════════════════════
+function showResult() {
+  document.getElementById('finalScore').textContent = score;
+
+  let icon, title, grade, gradeStyle;
+  if (score >= 45) {
+    icon = '🏆'; title = '친환경 에너지 박사 등극!'; grade = '🌟 S등급 — 완벽한 탈출!';
+    gradeStyle = 'background:linear-gradient(135deg,#ffd700,#f6ad55);color:#1a202c;';
+  } else if (score >= 40) {
+    icon = '🥇'; title = '탈출 성공!'; grade = '🎖️ A등급 — 훌륭해요!';
+    gradeStyle = 'background:linear-gradient(135deg,#48bb78,#276749);color:#fff;';
+  } else if (score >= 30) {
+    icon = '🥈'; title = '간신히 탈출!'; grade = '👍 B등급 — 잘했어요!';
+    gradeStyle = 'background:linear-gradient(135deg,#63b3ed,#2b6cb0);color:#fff;';
+  } else if (score >= 20) {
+    icon = '🥉'; title = '절반 탈출...'; grade = '📚 C등급 — 복습이 필요해요!';
+    gradeStyle = 'background:linear-gradient(135deg,#ed8936,#c05621);color:#fff;';
+  } else {
+    icon = '😵'; title = '탈출 실패!'; grade = '💪 D등급 — 다시 도전!';
+    gradeStyle = 'background:linear-gradient(135deg,#e53e3e,#9b2c2c);color:#fff;';
+  }
+
+  document.getElementById('resultIcon').textContent = icon;
+  document.getElementById('resultTitle').textContent = title;
+  const rg = document.getElementById('resultGrade');
+  rg.textContent = grade;
+  rg.style.cssText = gradeStyle;
+
+  // 방별 점수
+  const roomNames = ['⚡에너지기초', '🧪신에너지', '☀️태양·바람', '🌊물·땅', '🔧발전기실험'];
+  const rrEl = document.getElementById('roomResultsEl');
+  rrEl.innerHTML = '';
+  roomScores.forEach((rs, i) => {
+    const card = document.createElement('div');
+    card.className = 'room-result-card';
+    const color = rs >= 8 ? '#68d391' : rs >= 6 ? '#63b3ed' : rs >= 4 ? '#f6ad55' : '#fc8181';
+    card.innerHTML = `
+      <div class="rrc-icon">${roomNames[i].slice(0,2)}</div>
+      <div class="rrc-name">${roomNames[i].slice(2)}</div>
+      <div class="rrc-score" style="color:${color}">${rs} / 10</div>
+    `;
+    rrEl.appendChild(card);
+  });
+
+  show('resultScreen');
+  if (score >= 40) launchParticles(true);
+}
+
+// ══════════════════════════════════════════════
+//  파티클 효과
+// ══════════════════════════════════════════════
+function launchParticles(big = false) {
+  const container = document.getElementById('particles');
+  const emojis = ['🎉','⭐','✨','🎊','🔑','🌱','🏆','☀️'];
+  const count = big ? 20 : 10;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (2 + Math.random() * 3) + 's';
+      p.style.animationDelay = Math.random() * .5 + 's';
+      p.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 5000);
+    }, i * 100);
+  }
+}
+</script>
+</body>
+</html>
