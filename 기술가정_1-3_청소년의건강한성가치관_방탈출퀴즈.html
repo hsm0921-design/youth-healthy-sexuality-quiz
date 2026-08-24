@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔐 청소년의 건강한 성 가치관 방탈출 퀴즈!</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background: #0a0f1e;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #e2e8f0;
+    }
+
+    .bg {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 44px,
+          rgba(214,158,226,.03) 44px, rgba(214,158,226,.03) 46px),
+        repeating-linear-gradient(90deg, transparent, transparent 66px,
+          rgba(214,158,226,.03) 66px, rgba(214,158,226,.03) 68px),
+        radial-gradient(ellipse at 50% 0%, #33223f 0%, #0a0f1e 70%);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    .screen { width: 100%; }
+    .hidden { display: none !important; }
+
+    /* ══ 타이틀 ══ */
+    #titleScreen { text-align: center; animation: zoomIn .6s ease; }
+
+    .title-icon { font-size: 80px; display: block; animation: wobble 2.5s infinite; }
+
+    .game-title {
+      font-size: clamp(1.6rem, 5.2vw, 2.6rem);
+      font-weight: 900;
+      color: #d6a9e8;
+      text-shadow: 3px 3px 0 #5b2e6b, 0 0 30px rgba(214,158,226,.5);
+      margin: 16px 0 8px;
+      line-height: 1.2;
+    }
+
+    .game-sub {
+      font-size: 1rem;
+      color: #a0aec0;
+      margin-bottom: 6px;
+    }
+
+    .textbook-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #2d6a4f, #1b4332);
+      border: 2px solid #52b788;
+      color: #b7e4c7;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .story-box {
+      background: rgba(214,158,226,.08);
+      border: 1px solid rgba(214,158,226,.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin: 0 auto 28px;
+      max-width: 580px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #cbd5e0;
+      text-align: left;
+    }
+    .story-box strong { color: #ffd700; }
+
+    .room-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .room-chip {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      color: #a0aec0;
+    }
+    .room-chip span { margin-right: 6px; }
+
+    .btn-start {
+      background: linear-gradient(135deg, #9f5fc0, #7c3aad);
+      color: #fff;
+      border: none;
+      padding: 18px 52px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(159,95,192,.5);
+      transition: all .2s;
+      letter-spacing: .5px;
+    }
+    .btn-start:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(159,95,192,.6); }
+
+    /* ══ 방 전환 화면 ══ */
+    #roomIntroScreen { text-align: center; animation: slideDown .5s ease; }
+
+    .room-number {
+      font-size: 0.9rem;
+      color: #d6a9e8;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .room-big-icon { font-size: 100px; display: block; margin: 16px 0; animation: pulse 1.5s infinite; }
+
+    .room-title {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .room-desc {
+      color: #a0aec0;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .room-lock-display {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .lock-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #e53e3e;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(229,62,62,.4);
+      transition: all .4s;
+    }
+
+    .btn-enter-room {
+      background: linear-gradient(135deg, #e53e3e, #c53030);
+      color: #fff;
+      border: none;
+      padding: 16px 44px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(229,62,62,.4);
+      transition: all .2s;
+      animation: heartbeat 1.5s infinite;
+    }
+    .btn-enter-room:hover { transform: translateY(-3px); }
+
+    /* ══ 퀴즈 화면 ══ */
+    #quizScreen { animation: fadeIn .4s ease; }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .room-badge {
+      background: rgba(214,158,226,.15);
+      border: 1px solid rgba(214,158,226,.4);
+      color: #d6a9e8;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .progress-area { flex: 1; min-width: 160px; }
+
+    .progress-text {
+      font-size: 0.78rem;
+      color: #718096;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9f5fc0, #d6a9e8);
+      border-radius: 4px;
+      transition: width .4s ease;
+    }
+
+    .score-display {
+      background: rgba(72,187,120,.15);
+      border: 1px solid rgba(72,187,120,.35);
+      color: #68d391;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .question-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .q-num {
+      position: absolute;
+      top: -14px; left: 20px;
+      background: linear-gradient(135deg, #9f5fc0, #7c3aad);
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .q-emoji { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+    .q-text {
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .q-hint {
+      font-size: 0.82rem;
+      color: #718096;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .choice-btn {
+      background: rgba(255,255,255,.05);
+      border: 2px solid rgba(255,255,255,.12);
+      color: #cbd5e0;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: rgba(214,158,226,.12);
+      border-color: rgba(214,158,226,.4);
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .choice-btn.correct {
+      background: rgba(72,187,120,.2) !important;
+      border-color: #68d391 !important;
+      color: #9ae6b4 !important;
+    }
+
+    .choice-btn.wrong {
+      background: rgba(229,62,62,.15) !important;
+      border-color: #fc8181 !important;
+      color: #feb2b2 !important;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-label {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all .2s;
+    }
+
+    .choice-btn.correct .choice-label { background: #68d391; color: #1a202c; }
+    .choice-btn.wrong .choice-label { background: #fc8181; color: #1a202c; }
+
+    /* 피드백 */
+    .feedback-box {
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      animation: slideDown .3s ease;
+    }
+
+    .feedback-box.ok {
+      background: rgba(72,187,120,.12);
+      border: 1px solid rgba(72,187,120,.3);
+      color: #9ae6b4;
+    }
+
+    .feedback-box.fail {
+      background: rgba(229,62,62,.1);
+      border: 1px solid rgba(229,62,62,.25);
+      color: #feb2b2;
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: linear-gradient(135deg, #9f5fc0, #7c3aad);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: 0 3px 14px rgba(124,58,173,.35);
+    }
+    .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124,58,173,.5); }
+
+    /* ══ 결과 화면 ══ */
+    #resultScreen { text-align: center; animation: zoomIn .6s ease; }
+
+    .result-icon { font-size: 90px; display: block; animation: bounce 1s infinite alternate; }
+
+    .result-title {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 900;
+      margin: 14px 0 6px;
+    }
+
+    .result-score-big {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 900;
+      color: #ffd700;
+      text-shadow: 3px 3px 0 #b7791f;
+      margin: 8px 0;
+    }
+
+    .result-grade {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .room-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .room-result-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .rrc-icon { font-size: 1.8rem; }
+    .rrc-name { font-size: 0.75rem; color: #718096; margin: 4px 0 2px; }
+    .rrc-score { font-size: 1.1rem; font-weight: 800; }
+
+    .confetti-row { font-size: 1.8rem; margin-bottom: 18px; animation: spin 3s linear infinite; display: inline-block; }
+
+    .btn-retry {
+      background: linear-gradient(135deg, #805ad5, #6b46c1);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(128,90,213,.4);
+      transition: all .2s;
+      margin: 0 8px 12px;
+    }
+    .btn-retry:hover { transform: translateY(-3px); }
+
+    /* 잠금 해제 애니메이션 */
+    .unlock-screen {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.85);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      z-index: 999;
+      animation: fadeIn .3s;
+    }
+
+    .unlock-screen.hidden { display: none !important; }
+
+    .unlock-icon { font-size: 100px; animation: tada 1s; }
+    .unlock-text {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ffd700;
+      text-shadow: 2px 2px 0 #b7791f;
+      margin: 16px 0 8px;
+    }
+    .unlock-sub { color: #a0aec0; margin-bottom: 28px; }
+
+    .btn-next-room {
+      background: linear-gradient(135deg, #ffd700, #f6ad55);
+      color: #1a202c;
+      border: none;
+      padding: 16px 44px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255,215,0,.4);
+      transition: all .2s;
+    }
+    .btn-next-room:hover { transform: scale(1.05); }
+
+    /* 애니메이션 */
+    @keyframes zoomIn { from { opacity:0; transform:scale(.8); } to { opacity:1; transform:scale(1); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes wobble {
+      0%,100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes heartbeat {
+      0%,100% { box-shadow: 0 4px 18px rgba(229,62,62,.4); }
+      50% { box-shadow: 0 4px 28px rgba(229,62,62,.7); }
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-14px); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes tada {
+      0% { transform: scale(1); }
+      10%,20% { transform: scale(.9) rotate(-3deg); }
+      30%,50%,70%,90% { transform: scale(1.1) rotate(3deg); }
+      40%,60%,80% { transform: scale(1.1) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    /* 파티클 효과 */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+    .particle {
+      position: absolute;
+      top: -10px;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .question-card { padding: 22px 16px 18px; }
+      .choice-btn { padding: 12px 14px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- 파티클 컨테이너 -->
+<div class="particles" id="particles"></div>
+
+<div class="wrap">
+
+  <!-- ══════════ 타이틀 ══════════ -->
+  <div id="titleScreen" class="screen">
+    <span class="title-icon">🔐</span>
+    <h1 class="game-title">청소년의 건강한<br>성 가치관 방탈출!</h1>
+    <p class="game-sub">5개의 잠긴 방을 탈출하라!</p>
+    <div class="textbook-badge">📚 2022개정 미래엔 기술·가정① 1단원-3 (교과서 26~32쪽)</div>
+
+    <div class="story-box">
+      <strong>📜 스토리</strong><br>
+      당신은 '건강한 관계 연구소'에 갇혔습니다!<br>
+      5개의 방에 걸린 <strong>자물쇠</strong>를 풀어야만 탈출할 수 있어요.<br>
+      각 방마다 <strong>10문제</strong>를 풀어 자물쇠 코드를 획득하세요!<br>
+      총 <strong>50문제</strong>로 구성되어 있습니다. 🧠✨
+    </div>
+
+    <div class="room-preview">
+      <div class="room-chip"><span>🌱</span>Room 1 — 성의 의미와 발달의 방</div>
+      <div class="room-chip"><span>👦</span>Room 2 — 남성 성적 발달의 방</div>
+      <div class="room-chip"><span>🌸</span>Room 3 — 여성 성적 발달의 방</div>
+      <div class="room-chip"><span>🧭</span>Room 4 — 성 인지 감수성의 방</div>
+      <div class="room-chip"><span>🔑</span>Room 5 — 성적 자기결정권의 방</div>
+    </div>
+
+    <button class="btn-start" onclick="startGame()">🚀 게임 시작!</button>
+  </div>
+
+  <!-- ══════════ 방 소개 ══════════ -->
+  <div id="roomIntroScreen" class="screen hidden">
+    <div class="room-number" id="roomNumLabel">ROOM 1</div>
+    <span class="room-big-icon" id="roomBigIcon">🌱</span>
+    <h2 class="room-title" id="roomTitleLabel">성의 의미와 발달의 방</h2>
+    <p class="room-desc" id="roomDescLabel">성의 의미부터 청소년기 성적 발달까지!</p>
+    <div class="room-lock-display" id="lockDotsEl"></div>
+    <button class="btn-enter-room" onclick="enterRoom()">🔓 이 방으로 들어가기!</button>
+  </div>
+
+  <!-- ══════════ 퀴즈 ══════════ -->
+  <div id="quizScreen" class="screen hidden">
+    <div class="quiz-header">
+      <div class="room-badge" id="quizRoomBadge">Room 1</div>
+      <div class="progress-area">
+        <div class="progress-text">
+          <span id="progText">1 / 10</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+      </div>
+      <div class="score-display">⭐ <span id="scoreEl">0</span>점</div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-num" id="qNumEl">Q1</div>
+      <span class="q-emoji" id="qEmojiEl">❓</span>
+      <div class="q-text" id="qTextEl"></div>
+      <div class="q-hint" id="qHintEl"></div>
+    </div>
+
+    <div class="choices" id="choicesEl"></div>
+
+    <div class="feedback-box hidden" id="feedbackEl">
+      <div class="feedback-title" id="fbTitle"></div>
+      <div id="fbBody"></div>
+    </div>
+
+    <button class="btn-next hidden" id="nextBtn" onclick="nextQuestion()">다음 문제 →</button>
+  </div>
+
+  <!-- ══════════ 최종 결과 ══════════ -->
+  <div id="resultScreen" class="screen hidden">
+    <span class="result-icon" id="resultIcon">🏆</span>
+    <div class="result-title" id="resultTitle">탈출 성공!</div>
+    <div class="result-score-big"><span id="finalScore">0</span> / 50점</div>
+    <div class="result-grade" id="resultGrade">등급</div>
+
+    <div class="room-results" id="roomResultsEl"></div>
+
+    <div class="confetti-row">🎊</div>
+    <p style="color:#a0aec0;font-size:.9rem;margin-bottom:20px;">복습하고 다시 도전해보세요! 💪</p>
+
+    <button class="btn-retry" onclick="location.reload()">🔄 다시 도전!</button>
+  </div>
+
+</div>
+
+<!-- ══════════ 방 탈출 팝업 ══════════ -->
+<div class="unlock-screen hidden" id="unlockScreen">
+  <div class="unlock-icon" id="unlockIcon">🔓</div>
+  <div class="unlock-text" id="unlockText">Room 1 탈출!</div>
+  <div class="unlock-sub" id="unlockSub">자물쇠가 열렸습니다!</div>
+  <button class="btn-next-room" id="unlockBtn">다음 방으로 →</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  데이터: 5개 방 × 10문제 (미래엔 기술·가정① 1-3 청소년의 건강한 성 가치관, 26~32쪽)
+//  ※ 각 문제의 선택지는 choices 배열에 {t: 텍스트, c: 정답 여부}로 저장하고,
+//    문제가 화면에 표시될 때마다 순서를 무작위로 섞습니다.
+//    → 방을 나갔다가 다시 도전해도(재시작) 정답의 위치가 매번 바뀝니다!
+// ══════════════════════════════════════════════
+const ROOMS = [
+  {
+    id: 1,
+    icon: '🌱',
+    title: '성의 의미와 발달의 방',
+    desc: '성의 의미와 청소년기 성적 발달의 원리를 알아야 자물쇠가 열린다!',
+    questions: [
+      {
+        emoji: '💞',
+        q: '성을 통해 얻을 수 있는 것으로 옳지 않은 것은?',
+        hint: '교과서 27쪽 "성의 의미"를 떠올려 보세요.',
+        choices: [
+          {t: '새로운 생명의 탄생', c: false},
+          {t: '애정과 믿음의 표현', c: false},
+          {t: '기쁨과 만족감', c: false},
+          {t: '경제적 이익', c: true},
+        ],
+        explain: '성을 통해 새로운 생명을 탄생시키고, 애정과 믿음을 표현하며, 기쁨과 만족감을 얻을 수 있어요! 경제적 이익과는 관련이 없어요.'
+      },
+      {
+        emoji: '🧬',
+        q: '남녀를 구분하는 신체적·생리적 특징을 의미하는 것은?',
+        hint: '영어로 sex, 선천적으로 타고나는 성이에요.',
+        choices: [
+          {t: '젠더(gender)', c: false},
+          {t: '섹스(sex, 생물학적 성)', c: true},
+          {t: '성 역할', c: false},
+          {t: '신체상', c: false},
+        ],
+        explain: '섹스(생물학적 성)는 남녀를 구분하는 신체적·생리적 특징으로, 선천적인 성 차이를 의미해요!'
+      },
+      {
+        emoji: '🎭',
+        q: '남자다움과 여자다움으로 표현되는 사회적·문화적 성을 무엇이라고 하나요?',
+        hint: '영어로 gender, 후천적으로 형성되는 성이에요.',
+        choices: [
+          {t: '섹스(sex)', c: false},
+          {t: '생물학적 성', c: false},
+          {t: '젠더(gender)', c: true},
+          {t: '신체적 성 차이', c: false},
+        ],
+        explain: '젠더(사회적·문화적 성)는 가정, 사회, 문화 속에서 남자다움과 여자다움으로 형성되는 후천적 성이에요!'
+      },
+      {
+        emoji: '🧭',
+        q: '생물학적 성(섹스)의 특징으로 옳은 것은?',
+        hint: '태어날 때부터 정해져 있어요.',
+        choices: [
+          {t: '선천적이며 신체적·생리적 성 차이를 의미한다', c: true},
+          {t: '후천적이며 사회·문화적으로 형성된다', c: false},
+          {t: '가정에서 학습되어 만들어진다', c: false},
+          {t: '시대에 따라 자유롭게 달라진다', c: false},
+        ],
+        explain: '생물학적 성(섹스)은 선천적으로 타고나는 신체적·생리적 성 차이를 의미해요!'
+      },
+      {
+        emoji: '🏘️',
+        q: '사회적·문화적 성(젠더)의 특징으로 옳은 것은?',
+        hint: '가정, 사회, 문화 속에서 만들어져요.',
+        choices: [
+          {t: '태어날 때부터 정해져 있다', c: false},
+          {t: '가정, 사회, 문화 속에서 남자다움·여자다움으로 형성된다', c: true},
+          {t: '신체적 성 차이만을 의미한다', c: false},
+          {t: '성호르몬에 의해서만 결정된다', c: false},
+        ],
+        explain: '젠더(사회적·문화적 성)는 가정, 사회, 문화 속에서 남자다움과 여자다움으로 형성되는 후천적 성이에요!'
+      },
+      {
+        emoji: '⚡',
+        q: '청소년기가 되면 생식 기관이 발달하고 생리적 변화가 나타나는 직접적인 원인은?',
+        hint: '몸속에서 분비가 늘어나는 물질이에요.',
+        choices: [
+          {t: '근육량 증가', c: false},
+          {t: '성호르몬 분비 증가', c: true},
+          {t: '골격의 성장', c: false},
+          {t: '소화 기관의 발달', c: false},
+        ],
+        explain: '청소년기가 되면 성호르몬 분비가 증가하면서 생식 기관이 발달하고 생리적 변화가 나타나요!'
+      },
+      {
+        emoji: '🧠',
+        q: '뇌하수체에서 분비되어 정소(고환)와 난소를 자극하는 호르몬은?',
+        hint: '"생식샘"이라는 단어가 들어가요.',
+        choices: [
+          {t: '남성 호르몬', c: false},
+          {t: '여성 호르몬', c: false},
+          {t: '생식샘 자극 호르몬', c: true},
+          {t: '성장 호르몬', c: false},
+        ],
+        explain: '뇌하수체에서 분비되는 생식샘 자극 호르몬이 정소와 난소를 자극하면, 정소에서는 남성 호르몬과 정자가, 난소에서는 여성 호르몬과 난자가 만들어져요!'
+      },
+      {
+        emoji: '🔬',
+        q: '정자와 난자가 수란관에서 만나 결합하는 과정을 무엇이라고 하나요?',
+        hint: '생명 탄생의 시작이에요.',
+        choices: [
+          {t: '배란', c: false},
+          {t: '수정', c: true},
+          {t: '착상', c: false},
+          {t: '사정', c: false},
+        ],
+        explain: '수정은 정자와 난자가 수란관에서 만나 결합하는 과정이에요!'
+      },
+      {
+        emoji: '🏠',
+        q: '수정란이 세포 분열하며 이동하여 자궁 내막에 자리 잡는 과정을 무엇이라고 하나요?',
+        hint: '수정 다음 단계예요.',
+        choices: [
+          {t: '배란', c: false},
+          {t: '착상', c: true},
+          {t: '사정', c: false},
+          {t: '수정', c: false},
+        ],
+        explain: '착상은 수정란이 세포 분열하며 이동하여 자궁 내막에 자리 잡는 과정이에요! 이후 태아는 모체로부터 산소와 영양을 공급받으며 자라요.'
+      },
+      {
+        emoji: '🌕',
+        q: '성숙한 난자가 난소에서 배출되는 과정을 무엇이라고 하나요?',
+        hint: '여성의 생리 주기와 관련 있어요.',
+        choices: [
+          {t: '배란', c: true},
+          {t: '수정', c: false},
+          {t: '착상', c: false},
+          {t: '사정', c: false},
+        ],
+        explain: '배란은 성숙한 난자가 난소에서 배출되는 과정이에요! 임신은 배란-수정-착상-태아 성장의 과정을 거쳐요.'
+      },
+    ]
+  },
+  {
+    id: 2,
+    icon: '👦',
+    title: '남성 성적 발달의 방',
+    desc: '남성의 생식 기관과 사정의 원리를 이해해야 탈출할 수 있다!',
+    questions: [
+      {
+        emoji: '💪',
+        q: '성적 자극을 받았을 때 혈액이 한꺼번에 음경에 모여 음경이 단단해지고 커지는 현상은?',
+        hint: '사정 이전에 일어나는 현상이에요.',
+        choices: [
+          {t: '사정', c: false},
+          {t: '발기', c: true},
+          {t: '몽정', c: false},
+          {t: '배란', c: false},
+        ],
+        explain: '발기는 성적 자극을 받았을 때 혈액이 한꺼번에 음경에 모여 음경이 단단해지고 커지는 현상이에요!'
+      },
+      {
+        emoji: '💧',
+        q: '정자가 정액이 되어 요도를 통해 몸 밖으로 배출되는 현상은?',
+        hint: '몽정, 자위행위, 성관계 등을 통해 이루어져요.',
+        choices: [
+          {t: '발기', c: false},
+          {t: '사정', c: true},
+          {t: '배란', c: false},
+          {t: '월경', c: false},
+        ],
+        explain: '사정은 정자가 정액이 되어 요도를 통해 몸 밖으로 배출되는 현상이에요!'
+      },
+      {
+        emoji: '🌙',
+        q: '사정이 이루어지는 경우로 옳지 않은 것은?',
+        hint: '나머지 셋은 교과서에 나온 사정의 예시예요.',
+        choices: [
+          {t: '몽정', c: false},
+          {t: '자위행위', c: false},
+          {t: '성관계', c: false},
+          {t: '월경', c: true},
+        ],
+        explain: '사정은 몽정, 자위행위, 성관계 등을 통해 이루어져요! 월경은 여성에게 나타나는 현상이에요.'
+      },
+      {
+        emoji: '🔢',
+        q: '사정 시 배출되는 정액의 양과 정자 수로 옳은 것은?',
+        hint: '교과서 28쪽에 구체적인 수치가 나와요.',
+        choices: [
+          {t: '약 2~5mL, 약 2~3억 개', c: true},
+          {t: '약 10mL, 약 1000만 개', c: false},
+          {t: '약 1mL, 약 1억 개', c: false},
+          {t: '약 20mL, 약 5억 개', c: false},
+        ],
+        explain: '사정 시 배출되는 정액의 양은 약 2~5mL이고, 그 안에는 약 2~3억 개의 정자가 들어 있어요!'
+      },
+      {
+        emoji: '🥚',
+        q: '고환(정소)의 기능으로 옳은 것은?',
+        hint: '정자를 "만드는" 곳이에요.',
+        choices: [
+          {t: '정자를 성숙시키고 저장한다', c: false},
+          {t: '남성 호르몬을 분비하고 정자를 만든다', c: true},
+          {t: '정액을 저장한다', c: false},
+          {t: '소변을 배출한다', c: false},
+        ],
+        explain: '고환(정소)은 남성 호르몬을 분비하고 정자를 만드는 기관이에요!'
+      },
+      {
+        emoji: '📦',
+        q: '고환에서 만들어진 정자를 성숙시키고 저장하는 기관은?',
+        hint: '고환 바로 옆에 붙어 있어요.',
+        choices: [
+          {t: '고환(정소)', c: false},
+          {t: '부고환(부정소)', c: true},
+          {t: '정관', c: false},
+          {t: '정낭', c: false},
+        ],
+        explain: '부고환(부정소)은 고환에서 만들어진 정자를 성숙시키고 저장하는 기관이에요!'
+      },
+      {
+        emoji: '🛤️',
+        q: '고환에서 만들어진 정자가 정낭으로 이동하는 통로는?',
+        hint: '정자가 지나가는 "길"이에요.',
+        choices: [
+          {t: '정관', c: true},
+          {t: '요도', c: false},
+          {t: '수란관', c: false},
+          {t: '음경', c: false},
+        ],
+        explain: '정관은 고환에서 만들어진 정자가 정낭으로 이동하는 통로예요!'
+      },
+      {
+        emoji: '🧪',
+        q: '정낭과 전립샘의 공통적인 기능으로 옳은 것은?',
+        hint: '두 기관의 분비물이 섞여 정액이 돼요.',
+        choices: [
+          {t: '정자를 직접 만든다', c: false},
+          {t: '분비물을 생산하여 정액을 구성한다', c: true},
+          {t: '소변을 몸 밖으로 배출한다', c: false},
+          {t: '정자를 성숙시켜 저장한다', c: false},
+        ],
+        explain: '정낭은 정자에 활동력과 영양을 공급하는 분비물을, 전립샘은 끈적한 액체를 분비하며, 이 분비물들이 정자와 섞여 정액이 돼요!'
+      },
+      {
+        emoji: '🛡️',
+        q: '고환과 부고환을 감싸서 보호하며, 체온보다 낮게 유지하는 것이 좋은 기관은?',
+        hint: '음경 아래에 있는 주머니예요.',
+        choices: [
+          {t: '음경', c: false},
+          {t: '음낭', c: true},
+          {t: '정관', c: false},
+          {t: '전립샘', c: false},
+        ],
+        explain: '음낭은 고환과 부고환을 감싸서 보호하는 주머니로, 체온보다 낮게 유지하는 것이 권장돼요!'
+      },
+      {
+        emoji: '🚫',
+        q: '남성의 생식 기관 관리 방법으로 옳지 않은 것은?',
+        hint: '나머지 셋은 정자 건강을 지키는 방법이에요.',
+        choices: [
+          {t: '몸을 조이는 옷은 피한다', c: false},
+          {t: '뜨거운 물에서 장시간 목욕하는 것을 피한다', c: false},
+          {t: '술이나 담배는 정자 생산에 악영향을 주므로 피한다', c: false},
+          {t: '꽉 끼는 옷을 입어 생식 기관을 압박해 보호한다', c: true},
+        ],
+        explain: '남성의 생식 기관 관리를 위해서는 조이는 옷과 장시간 뜨거운 목욕, 술·담배를 피하고 충격에 주의해야 해요! 꽉 끼는 옷은 오히려 좋지 않아요.'
+      },
+    ]
+  },
+  {
+    id: 3,
+    icon: '🌸',
+    title: '여성 성적 발달의 방',
+    desc: '배란과 월경, 여성 생식 기관의 비밀을 풀어야 문이 열린다!',
+    questions: [
+      {
+        emoji: '🌕',
+        q: '청소년기가 되어 양쪽 난소에서 교대로 한 달에 한 개씩 난자를 성숙시켜 배출하는 현상은?',
+        hint: '여성의 생리 주기 중 가장 먼저 일어나는 현상이에요.',
+        choices: [
+          {t: '월경', c: false},
+          {t: '배란', c: true},
+          {t: '착상', c: false},
+          {t: '수정', c: false},
+        ],
+        explain: '배란은 청소년기가 되면 양쪽 난소에서 교대로 한 달에 한 개씩 난자를 성숙시켜 배출하는 현상이에요!'
+      },
+      {
+        emoji: '🩸',
+        q: '배란된 난자가 수정되지 못했을 때, 자궁 내막과 혈액이 몸 밖으로 나오는 현상은?',
+        hint: '배란 후 14일 정도 지나 시작돼요.',
+        choices: [
+          {t: '배란', c: false},
+          {t: '월경', c: true},
+          {t: '착상', c: false},
+          {t: '사정', c: false},
+        ],
+        explain: '월경은 배란된 난자가 수정되지 못했을 때 자궁 내막과 혈액이 몸 밖으로 나오는 현상으로, 배란 후 14일 정도 지나 시작되어 3~7일간 지속돼요!'
+      },
+      {
+        emoji: '🎀',
+        q: '처음 경험하는 월경을 무엇이라고 하나요?',
+        hint: '"첫" 월경이라는 뜻이에요.',
+        choices: [
+          {t: '초경', c: true},
+          {t: '배란', c: false},
+          {t: '월경 주기', c: false},
+          {t: '수정', c: false},
+        ],
+        explain: '처음 경험하는 월경을 초경이라고 해요!'
+      },
+      {
+        emoji: '📅',
+        q: '월경이 시작되는 시기와 지속 기간으로 옳은 것은?',
+        hint: '배란 후 2주 정도 지나서 시작돼요.',
+        choices: [
+          {t: '배란 후 14일 정도 지나 시작되어 3~7일간 지속', c: true},
+          {t: '배란 후 7일 지나 시작되어 14일간 지속', c: false},
+          {t: '배란 당일 시작되어 1일간 지속', c: false},
+          {t: '배란 후 30일 지나 시작되어 10일간 지속', c: false},
+        ],
+        explain: '월경은 배란 후 14일 정도 지나 시작되어 3~7일간 지속돼요!'
+      },
+      {
+        emoji: '🔄',
+        q: '월경 시작 첫날부터 다음 월경이 시작되기 전날까지의 기간을 무엇이라고 하나요?',
+        hint: '보통 28~35일이에요.',
+        choices: [
+          {t: '배란기', c: false},
+          {t: '월경 주기', c: true},
+          {t: '가임 기간', c: false},
+          {t: '착상 기간', c: false},
+        ],
+        explain: '월경 주기는 월경 시작 첫날부터 다음 월경이 시작되기 전날까지의 기간으로, 보통 28~35일을 주기로 반복돼요!'
+      },
+      {
+        emoji: '🗓️',
+        q: '월경 주기가 규칙적일 때, 배란 예정일(임신 가능 기간)로 보는 시점은?',
+        hint: '다음 월경 예정일을 기준으로 계산해요.',
+        choices: [
+          {t: '다음 월경 예정일 12~16일 전', c: true},
+          {t: '월경이 시작된 당일', c: false},
+          {t: '월경이 끝난 직후', c: false},
+          {t: '월경 시작 후 1주일 뒤', c: false},
+        ],
+        explain: '월경 주기가 규칙적이면 다음 월경 예정일 12~16일 전을 배란 예정일(임신 가능 기간)로 봐요!'
+      },
+      {
+        emoji: '🥚',
+        q: '난자를 성숙시키고 여성 호르몬을 분비하는 기관은?',
+        hint: '좌우에 2개가 있어요.',
+        choices: [
+          {t: '자궁', c: false},
+          {t: '난소', c: true},
+          {t: '수란관', c: false},
+          {t: '질', c: false},
+        ],
+        explain: '난소는 좌우에 2개가 있으며, 난자를 성숙시키고 여성 호르몬을 분비하는 기관이에요!'
+      },
+      {
+        emoji: '🛤️',
+        q: '자궁과 난소를 연결하는 통로이며, 수정이 일어나는 장소는?',
+        hint: '나팔관이라고도 불려요.',
+        choices: [
+          {t: '질', c: false},
+          {t: '자궁', c: false},
+          {t: '수란관(나팔관)', c: true},
+          {t: '난소', c: false},
+        ],
+        explain: '수란관(나팔관)은 자궁과 난소를 연결하는 통로이며, 수정이 일어나는 장소예요!'
+      },
+      {
+        emoji: '🏠',
+        q: '수정란이 출생할 때까지 자라는 장소로, 평소에는 주먹 정도 크기인 기관은?',
+        hint: '태아가 자라는 곳이에요.',
+        choices: [
+          {t: '난소', c: false},
+          {t: '자궁', c: true},
+          {t: '질', c: false},
+          {t: '수란관', c: false},
+        ],
+        explain: '자궁은 수정란이 출생할 때까지 자라는 장소로, 평소에는 주먹 정도 크기예요!'
+      },
+      {
+        emoji: '🚫',
+        q: '여성의 생식 기관 관리 방법으로 옳지 않은 것은?',
+        hint: '나머지 셋은 교과서에 나온 관리 방법이에요.',
+        choices: [
+          {t: '아랫배를 따뜻하게 한다', c: false},
+          {t: '월경 중에는 입욕을 피하고 가볍게 샤워한다', c: false},
+          {t: '월경 중에는 가벼운 운동을 하는 것이 좋다', c: false},
+          {t: '월경 중에는 생리대를 하루 종일 교체하지 않는다', c: true},
+        ],
+        explain: '월경 중에는 생리대를 자주 교환해야 해요! 아랫배를 따뜻하게 하고, 입욕을 피하며 가벼운 운동과 샤워를 하는 것이 좋아요.'
+      },
+    ]
+  },
+  {
+    id: 4,
+    icon: '🧭',
+    title: '성 인지 감수성의 방',
+    desc: '올바른 성 정보와 성 인지 감수성을 이해해야 다음 방이 열린다!',
+    questions: [
+      {
+        emoji: '📵',
+        q: '대중 매체나 친구들로부터 얻는 성 정보의 문제점으로 옳은 것은?',
+        hint: '쉽게 얻을 수 있지만 믿을 수 없을 때가 많아요.',
+        choices: [
+          {t: '항상 정확하고 객관적이다', c: false},
+          {t: '과장되거나 왜곡될 수 있다', c: true},
+          {t: '전문 기관보다 신뢰도가 높다', c: false},
+          {t: '모두 검증된 정보이다', c: false},
+        ],
+        explain: '대중 매체와 인터넷, 친구들로부터 얻는 성 정보는 쉽게 얻을 수 있지만 정확하지 않을 수 있으며 과장되거나 왜곡될 수 있어요! 잘못된 성 정보는 바람직한 성 가치관 형성을 방해해요.'
+      },
+      {
+        emoji: '📚',
+        q: '정확하고 객관적인 성 정보를 얻는 방법으로 옳지 않은 것은?',
+        hint: '나머지 셋은 믿을 수 있는 출처예요.',
+        choices: [
+          {t: '도서관의 성교육 관련 도서', c: false},
+          {t: '공공 기관 사이트', c: false},
+          {t: '전문 상담 기관', c: false},
+          {t: '친구들 사이에 떠도는 소문', c: true},
+        ],
+        explain: '정확하고 객관적인 성 정보는 도서관의 성교육 관련 도서, 공공 기관 사이트, 전문 상담 기관, 선생님과의 상담을 통해 얻을 수 있어요!'
+      },
+      {
+        emoji: '👀',
+        q: '일상생활에서 성별로 받는 차별과 불균형 등을 감지하는 민감성을 무엇이라고 하나요?',
+        hint: '이 방의 주제예요.',
+        choices: [
+          {t: '성 정체성', c: false},
+          {t: '성 인지 감수성', c: true},
+          {t: '성적 자기 결정권', c: false},
+          {t: '성 역할 고정 관념', c: false},
+        ],
+        explain: '성 인지 감수성은 일상생활에서 성별로 받는 차별과 불균형 등을 감지하는 민감성이에요!'
+      },
+      {
+        emoji: '🏷️',
+        q: '개인이 속한 사회에서 성별에 따라 적합하다고 여겨지는 특성을 무엇이라고 하나요?',
+        hint: '"고정된" 생각이라는 뜻이 담겨 있어요.',
+        choices: [
+          {t: '성 인지 감수성', c: false},
+          {t: '성별 고정 관념', c: true},
+          {t: '성적 동의', c: false},
+          {t: '생물학적 성', c: false},
+        ],
+        explain: '성별 고정 관념은 개인이 속한 사회에서 성별에 따라 적합하다고 여겨지는 특성을 말해요! 예로 "무거운 것은 항상 남자가 들어야 한다"는 생각이 있어요.'
+      },
+      {
+        emoji: '🚶',
+        q: '성별 고정 관념의 예로 옳은 것은?',
+        hint: '나머지 셋은 성별 고정 관념과는 거리가 멀어요.',
+        choices: [
+          {t: '"무거운 것은 항상 남자가 들어야 한다"는 생각', c: true},
+          {t: '개인의 취향을 있는 그대로 존중하는 태도', c: false},
+          {t: '성별과 무관하게 역할을 분담하는 태도', c: false},
+          {t: '서로를 동등하게 존중하는 관계', c: false},
+        ],
+        explain: '"무거운 것은 항상 남자가 들어야 한다"는 생각처럼 성별에 따라 역할을 고정하는 것이 성별 고정 관념의 예시예요!'
+      },
+      {
+        emoji: '🌍',
+        q: '성 인지 감수성을 키우는 것이 갖는 의미로 옳은 것은?',
+        hint: '평등하고 존중받는 사회로 가는 첫걸음이에요.',
+        choices: [
+          {t: '성별 고정 관념을 더 강화한다', c: false},
+          {t: '성별 고정 관념과 편견을 버리고 모두가 평등하고 존중받는 사회를 만드는 첫걸음이다', c: true},
+          {t: '한쪽 성별만 배려하면 충분하다', c: false},
+          {t: '기존의 차별을 정당화한다', c: false},
+        ],
+        explain: '성 인지 감수성을 키우는 것은 성별 고정 관념과 편견을 버리고 모두가 평등하고 존중받는 사회를 만드는 첫걸음이에요!'
+      },
+      {
+        emoji: '🙅',
+        q: '성 인지 감수성을 키우기 위한 태도로 옳지 않은 것은?',
+        hint: '나머지 셋은 교과서에 나온 바람직한 태도예요.',
+        choices: [
+          {t: '성격, 행동, 취향에 남자다운 것·여자다운 것이 따로 있지 않음을 명심한다', c: false},
+          {t: '다른 사람의 외모를 언급하는 것을 친밀감의 표현이라고 생각하지 않는다', c: false},
+          {t: '사생활 침해 우려가 있는 언행은 동의 없이 하지 않는다', c: false},
+          {t: '친한 사이라면 외모 평가를 자유롭게 해도 된다', c: true},
+        ],
+        explain: '친한 사이라도 외모 평가는 상대방을 불편하게 할 수 있어요! 성격·행동·취향에 성별 구분이 없음을 명심하고, 외모 언급을 친밀감 표현이라 여기지 않으며, 동의 없는 사생활 언급을 삼가야 해요.'
+      },
+      {
+        emoji: '😣',
+        q: '"넌 살만 빼면 진짜 잘생겼는데"라는 말을 들었을 때 바람직한 반응은?',
+        hint: '불편함을 솔직하게 표현하는 것이 좋아요.',
+        choices: [
+          {t: '고맙다고 웃어넘긴다', c: false},
+          {t: '외모 평가는 마음이 불편하다고 표현한다', c: true},
+          {t: '똑같이 상대방의 외모를 평가해 준다', c: false},
+          {t: '아무 말도 하지 않고 참는다', c: false},
+        ],
+        explain: '외모 평가는 마음이 불편하다고 솔직하게 표현하는 것이 성 인지 감수성을 키우는 바람직한 태도예요!'
+      },
+      {
+        emoji: '🔒',
+        q: '"너 남자 친구랑 손 잡았어?"라는 질문에 성 인지 감수성 측면에서 바람직한 대응은?',
+        hint: '사생활은 스스로 지킬 수 있어요.',
+        choices: [
+          {t: '사실대로 자세히 답한다', c: false},
+          {t: '"그건 내 사생활이야"라고 말한다', c: true},
+          {t: '화를 내며 무시한다', c: false},
+          {t: '다른 사람에게 소문을 낸다', c: false},
+        ],
+        explain: '사생활 침해 우려가 있는 질문에는 "그건 내 사생활이야"라고 말하며 자신의 경계를 표현할 수 있어요!'
+      },
+      {
+        emoji: '🗣️',
+        q: '상대방의 언행에 불쾌감을 느꼈을 때 바람직한 태도는?',
+        hint: '참지 말고 표현해요.',
+        choices: [
+          {t: '참고 그냥 넘어간다', c: false},
+          {t: '하지 않도록 요구한다', c: true},
+          {t: '조용히 자리를 피한다', c: false},
+          {t: '똑같이 되갚아준다', c: false},
+        ],
+        explain: '상대방의 언행에 불쾌감을 느꼈다면 하지 않도록 요구하는 것이 바람직해요! 성 인지 감수성은 남녀 모두 불편함이 없도록 하는 합리적인 방법이에요.'
+      },
+    ]
+  },
+  {
+    id: 5,
+    icon: '🔑',
+    title: '성적 자기결정권의 방',
+    desc: '성적 자기 결정권과 성적 동의의 의미를 알아야 최종 탈출이다!',
+    questions: [
+      {
+        emoji: '🗝️',
+        q: '성적인 행동을 자신의 의지와 판단에 따라 결정하는 것을 무엇이라고 하나요?',
+        hint: '이 방의 주제예요.',
+        choices: [
+          {t: '성 인지 감수성', c: false},
+          {t: '성적 자기 결정권', c: true},
+          {t: '성적 동의', c: false},
+          {t: '성별 고정 관념', c: false},
+        ],
+        explain: '성적 자기 결정권은 성적인 행동을 자신의 의지와 판단에 따라 결정하는 것이에요!'
+      },
+      {
+        emoji: '⚖️',
+        q: '성적 자기 결정권에 포함되는 권리로 옳은 것은?',
+        hint: '"하지 않을 권리"도 포함돼요.',
+        choices: [
+          {t: '성적 행동을 할 권리만 포함한다', c: false},
+          {t: '원하지 않는 성적 행동을 하지 않을 권리만 포함한다', c: false},
+          {t: '성적 행동을 할 권리와 하지 않을 권리를 모두 포함한다', c: true},
+          {t: '타인의 성적 자기 결정권을 침해할 권리도 포함한다', c: false},
+        ],
+        explain: '성적 자기 결정권은 성적 행동을 할 권리뿐만 아니라 원하지 않는 성적 행동을 하지 않을 권리도 포함해요!'
+      },
+      {
+        emoji: '🤝',
+        q: '성적 행동을 할 때 반드시 필요한 것은?',
+        hint: '서로의 뜻을 확인하는 과정이에요.',
+        choices: [
+          {t: '경제적 여유', c: false},
+          {t: '상호 간의 성적 동의', c: true},
+          {t: '부모의 허락', c: false},
+          {t: '법적 계약서', c: false},
+        ],
+        explain: '성적 행동을 할 때에는 반드시 상호 간의 성적 동의가 필요하며, 성적 동의를 통해 서로의 성적 자기 결정권을 존중할 수 있어요!'
+      },
+      {
+        emoji: '❓',
+        q: '확실하지 않은 동의는 어떤 의미로 받아들여야 하나요?',
+        hint: '"동의를 마음대로 해석하지 않는다"는 원칙이 있어요.',
+        choices: [
+          {t: '동의한다는 의미', c: false},
+          {t: '싫다(거절)는 의미', c: true},
+          {t: '상황에 따라 다르게 해석해도 되는 의미', c: false},
+          {t: '무시해도 되는 의미', c: false},
+        ],
+        explain: '동의를 마음대로 해석하지 않아야 하며, 확실하지 않은 동의는 싫다는 의미로 받아들여야 해요!'
+      },
+      {
+        emoji: '🔞',
+        q: '우리나라 법에서 성적 동의를 하였더라도 법적으로 인정하지 않는 나이 기준은?',
+        hint: '교과서 32쪽에 나오는 기준이에요.',
+        choices: [
+          {t: '14세 미만', c: false},
+          {t: '16세 미만', c: true},
+          {t: '18세 미만', c: false},
+          {t: '19세 미만', c: false},
+        ],
+        explain: '우리나라는 아동과 청소년을 성범죄로부터 보호하기 위해, 16세 미만 아동과 청소년이 성적 동의를 하였다고 해도 법적으로 인정하지 않아요!'
+      },
+      {
+        emoji: '🛡️',
+        q: '16세 미만 아동·청소년의 성적 동의를 법적으로 인정하지 않는 목적은?',
+        hint: '아동과 청소년을 지키기 위한 법이에요.',
+        choices: [
+          {t: '성범죄로부터 보호하기 위해서', c: true},
+          {t: '경제활동을 제한하기 위해서', c: false},
+          {t: '교육을 강제하기 위해서', c: false},
+          {t: '이성 교제를 완전히 금지하기 위해서', c: false},
+        ],
+        explain: '이 법은 아동과 청소년을 성범죄로부터 보호하기 위한 것이에요! "16세 미만 성관계 합의해도 처벌"이라는 강화된 미성년자 의제 강간죄가 합헌 판결을 받았어요.'
+      },
+      {
+        emoji: '🔄',
+        q: '성적 동의의 특성으로 옳은 것은?',
+        hint: '오늘 동의했다고 내일도 동의하는 것은 아니에요.',
+        choices: [
+          {t: '한번 동의하면 계속 유효하다', c: false},
+          {t: '때와 상황에 따라 변할 수 있다', c: true},
+          {t: '동의는 서면으로만 가능하다', c: false},
+          {t: '동의는 절대 취소할 수 없다', c: false},
+        ],
+        explain: '동의는 때와 상황에 따라 변할 수 있어요! 오늘 동의한다고 해서 내일도 동의하는 것은 아니에요.'
+      },
+      {
+        emoji: '✋',
+        q: '"오늘은 손 안 잡고 싶어"라는 말에 대한 바람직한 반응은?',
+        hint: '상대방의 의사를 그대로 받아들여요.',
+        choices: [
+          {t: '"왜? 어제는 괜찮았잖아"라며 설득한다', c: false},
+          {t: '상대방의 의사를 존중하고 받아들인다', c: true},
+          {t: '화를 낸다', c: false},
+          {t: '무시하고 계속 손을 잡는다', c: false},
+        ],
+        explain: '동의는 때와 상황에 따라 변할 수 있으므로, 상대방의 의사를 존중하고 받아들이는 것이 바람직해요!'
+      },
+      {
+        emoji: '💬',
+        q: '성적 동의를 존중하는 관계에서 중요한 것은?',
+        hint: '자유롭게 말할 수 있어야 해요.',
+        choices: [
+          {t: '자유롭게 의사 표현을 할 수 있는 관계와 상황인지가 중요하다', c: true},
+          {t: '상대방의 침묵을 동의로 해석한다', c: false},
+          {t: '한 사람의 결정에 무조건 따른다', c: false},
+          {t: '동의를 강요한다', c: false},
+        ],
+        explain: '자유롭게 의사 표현을 할 수 있는 관계와 상황인지가 중요해요! "나랑 사귈지, 아닐지 지금 말해 줘"처럼 답을 강요하는 것은 바람직하지 않아요.'
+      },
+      {
+        emoji: '💎',
+        q: '성적 동의를 통해 서로 존중할 수 있는 것은?',
+        hint: '이 방의 핵심 주제예요.',
+        choices: [
+          {t: '각자의 경제력', c: false},
+          {t: '서로의 성적 자기 결정권', c: true},
+          {t: '사회적 지위', c: false},
+          {t: '외모', c: false},
+        ],
+        explain: '성적 행동을 할 때 상호 간의 성적 동의를 통해 서로의 성적 자기 결정권을 존중할 수 있어요!'
+      },
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════
+//  상태 변수
+// ══════════════════════════════════════════════
+let currentRoom = 0;
+let currentQ = 0;
+let score = 0;
+let roomScores = [0, 0, 0, 0, 0];
+let answered = false;
+let currentChoices = []; // 현재 문제의 (섞인) 선택지 {t, c}
+
+// ══════════════════════════════════════════════
+//  선택지 섞기 (Fisher-Yates)
+// ══════════════════════════════════════════════
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ══════════════════════════════════════════════
+//  화면 전환
+// ══════════════════════════════════════════════
+function show(id) {
+  ['titleScreen','roomIntroScreen','quizScreen','resultScreen'].forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// ══════════════════════════════════════════════
+//  게임 시작
+// ══════════════════════════════════════════════
+function startGame() {
+  currentRoom = 0;
+  currentQ = 0;
+  score = 0;
+  roomScores = [0, 0, 0, 0, 0];
+  showRoomIntro();
+}
+
+function showRoomIntro() {
+  const room = ROOMS[currentRoom];
+  document.getElementById('roomNumLabel').textContent = `ROOM ${room.id} / 5`;
+  document.getElementById('roomBigIcon').textContent = room.icon;
+  document.getElementById('roomTitleLabel').textContent = room.title;
+  document.getElementById('roomDescLabel').textContent = room.desc;
+
+  // 자물쇠 표시
+  const dots = document.getElementById('lockDotsEl');
+  dots.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('div');
+    d.className = 'lock-dot';
+    d.id = `dot_${i}`;
+    d.textContent = '🔒';
+    dots.appendChild(d);
+  }
+
+  show('roomIntroScreen');
+}
+
+function enterRoom() {
+  currentQ = 0;
+  answered = false;
+  showQuestion();
+  show('quizScreen');
+}
+
+// ══════════════════════════════════════════════
+//  문제 표시
+// ══════════════════════════════════════════════
+function showQuestion() {
+  const room = ROOMS[currentRoom];
+  const q = room.questions[currentQ];
+  const totalQ = currentRoom * 10 + currentQ + 1;
+  const pct = Math.round(((totalQ - 1) / 50) * 100);
+
+  document.getElementById('quizRoomBadge').textContent = `${room.icon} Room ${room.id}`;
+  document.getElementById('progText').textContent = `${currentQ + 1} / 10`;
+  document.getElementById('progPct').textContent = `전체 ${pct}%`;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('scoreEl').textContent = score;
+
+  document.getElementById('qNumEl').textContent = `Q${totalQ}`;
+  document.getElementById('qEmojiEl').textContent = q.emoji;
+  document.getElementById('qTextEl').textContent = q.q;
+  document.getElementById('qHintEl').textContent = `💬 힌트: ${q.hint}`;
+
+  // 선택지 섞기 — 문제를 볼 때마다(재도전 포함) 정답 위치가 매번 달라짐
+  currentChoices = shuffle(q.choices);
+
+  const choicesEl = document.getElementById('choicesEl');
+  choicesEl.innerHTML = '';
+  const labels = ['①', '②', '③', '④'];
+  currentChoices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-label">${labels[i]}</span>${c.t}`;
+    btn.onclick = () => selectAnswer(i);
+    choicesEl.appendChild(btn);
+  });
+
+  // 피드백/다음 버튼 숨김
+  document.getElementById('feedbackEl').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  answered = false;
+}
+
+// ══════════════════════════════════════════════
+//  답 선택
+// ══════════════════════════════════════════════
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = ROOMS[currentRoom].questions[currentQ];
+  const correctIdx = currentChoices.findIndex(c => c.c);
+  const isCorrect = idx === correctIdx;
+
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctIdx) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+
+  // 점수
+  if (isCorrect) {
+    score++;
+    roomScores[currentRoom]++;
+  }
+
+  document.getElementById('scoreEl').textContent = score;
+
+  // 피드백
+  const fb = document.getElementById('feedbackEl');
+  const fbTitle = document.getElementById('fbTitle');
+  const fbBody = document.getElementById('fbBody');
+
+  fb.className = `feedback-box ${isCorrect ? 'ok' : 'fail'}`;
+  fbTitle.textContent = isCorrect ? '🎉 정답! 자물쇠 하나가 열렸어요!' : '❌ 아쉬워요!';
+  fbBody.textContent = q.explain;
+  fb.classList.remove('hidden');
+
+  // 자물쇠 업데이트 (방 소개 화면의 dots)
+  const dot = document.getElementById(`dot_${currentQ}`);
+  if (dot) {
+    dot.textContent = isCorrect ? '✅' : '❌';
+    dot.style.background = isCorrect ? 'rgba(72,187,120,.4)' : 'rgba(229,62,62,.4)';
+  }
+
+  document.getElementById('nextBtn').classList.remove('hidden');
+
+  const nextBtn = document.getElementById('nextBtn');
+  if (currentQ === 9) {
+    if (currentRoom === 4) {
+      nextBtn.textContent = '🏁 최종 결과 보기!';
+    } else {
+      nextBtn.textContent = '🔓 방 탈출! 다음 방으로 →';
+    }
+  } else {
+    nextBtn.textContent = `다음 문제 → (${currentQ + 2}/10)`;
+  }
+}
+
+// ══════════════════════════════════════════════
+//  다음 문제
+// ══════════════════════════════════════════════
+function nextQuestion() {
+  if (currentQ < 9) {
+    currentQ++;
+    showQuestion();
+  } else {
+    // 방 완료
+    showUnlock();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  방 탈출 팝업
+// ══════════════════════════════════════════════
+function showUnlock() {
+  const room = ROOMS[currentRoom];
+  const rs = roomScores[currentRoom];
+  const uscr = document.getElementById('unlockScreen');
+  const uIcon = document.getElementById('unlockIcon');
+  const uText = document.getElementById('unlockText');
+  const uSub = document.getElementById('unlockSub');
+  const uBtn = document.getElementById('unlockBtn');
+
+  let grade = rs >= 9 ? '완벽해요! 🏆' : rs >= 7 ? '훌륭해요! ⭐' : rs >= 5 ? '통과! 🔑' : '아슬아슬 탈출! 😅';
+
+  uIcon.textContent = rs >= 7 ? '🎊' : '🔓';
+  uText.textContent = `Room ${room.id} 탈출 성공!`;
+  uSub.textContent = `${room.icon} ${room.title} — ${rs} / 10점  ${grade}`;
+
+  if (currentRoom < 4) {
+    uBtn.textContent = `다음 방으로 → Room ${currentRoom + 2}`;
+    uBtn.onclick = () => {
+      uscr.classList.add('hidden');
+      currentRoom++;
+      showRoomIntro();
+    };
+  } else {
+    uBtn.textContent = '🏁 최종 결과 확인!';
+    uBtn.onclick = () => {
+      uscr.classList.add('hidden');
+      showResult();
+    };
+  }
+
+  uscr.classList.remove('hidden');
+  launchParticles();
+}
+
+// ══════════════════════════════════════════════
+//  최종 결과
+// ══════════════════════════════════════════════
+function showResult() {
+  document.getElementById('finalScore').textContent = score;
+
+  let icon, title, grade, gradeStyle;
+  if (score >= 45) {
+    icon = '🏆'; title = '건강한 가치관 마스터 등극!'; grade = '🌟 S등급 — 완벽한 탈출!';
+    gradeStyle = 'background:linear-gradient(135deg,#ffd700,#f6ad55);color:#1a202c;';
+  } else if (score >= 40) {
+    icon = '🥇'; title = '탈출 성공!'; grade = '🎖️ A등급 — 훌륭해요!';
+    gradeStyle = 'background:linear-gradient(135deg,#48bb78,#276749);color:#fff;';
+  } else if (score >= 30) {
+    icon = '🥈'; title = '간신히 탈출!'; grade = '👍 B등급 — 잘했어요!';
+    gradeStyle = 'background:linear-gradient(135deg,#9f5fc0,#6b46c1);color:#fff;';
+  } else if (score >= 20) {
+    icon = '🥉'; title = '절반 탈출...'; grade = '📚 C등급 — 복습이 필요해요!';
+    gradeStyle = 'background:linear-gradient(135deg,#ed8936,#c05621);color:#fff;';
+  } else {
+    icon = '😵'; title = '탈출 실패!'; grade = '💪 D등급 — 다시 도전!';
+    gradeStyle = 'background:linear-gradient(135deg,#e53e3e,#9b2c2c);color:#fff;';
+  }
+
+  document.getElementById('resultIcon').textContent = icon;
+  document.getElementById('resultTitle').textContent = title;
+  const rg = document.getElementById('resultGrade');
+  rg.textContent = grade;
+  rg.style.cssText = gradeStyle;
+
+  // 방별 점수
+  const roomNames = ['🌱성의의미', '👦남성발달', '🌸여성발달', '🧭성인지감수성', '🔑자기결정권'];
+  const rrEl = document.getElementById('roomResultsEl');
+  rrEl.innerHTML = '';
+  roomScores.forEach((rs, i) => {
+    const card = document.createElement('div');
+    card.className = 'room-result-card';
+    const color = rs >= 8 ? '#68d391' : rs >= 6 ? '#63b3ed' : rs >= 4 ? '#f6ad55' : '#fc8181';
+    card.innerHTML = `
+      <div class="rrc-icon">${roomNames[i].slice(0,2)}</div>
+      <div class="rrc-name">${roomNames[i].slice(2)}</div>
+      <div class="rrc-score" style="color:${color}">${rs} / 10</div>
+    `;
+    rrEl.appendChild(card);
+  });
+
+  show('resultScreen');
+  if (score >= 40) launchParticles(true);
+}
+
+// ══════════════════════════════════════════════
+//  파티클 효과
+// ══════════════════════════════════════════════
+function launchParticles(big = false) {
+  const container = document.getElementById('particles');
+  const emojis = ['🎉','⭐','✨','🎊','🔑','💡','🏆','🌟'];
+  const count = big ? 20 : 10;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (2 + Math.random() * 3) + 's';
+      p.style.animationDelay = Math.random() * .5 + 's';
+      p.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 5000);
+    }, i * 100);
+  }
+}
+</script>
+</body>
+</html>
